@@ -1,0 +1,153 @@
+/* Mises en situation : chaque mock est une page à part, affichée dans une iframe. La couleur n'est que dans la marque. */
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font:16px/1.5 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.tape{display:inline-block;line-height:1;padding:.12em .35em .08em;background:url(logos/le-gaffer/bande-orange.svg) center/100% 100% no-repeat;color:#141414}
+/* mises en situation */
+.frame{container-type:inline-size;position:relative;overflow:hidden;width:100%}
+.m-hero *,.m-poster *,.m-post *{margin:0}
+
+.m-poster{aspect-ratio:297/420}
+.m-post{aspect-ratio:1/1}
+.m-ph{position:relative}
+.m-img{position:absolute;inset:0;background-size:cover;background-position:center}
+.orn{position:absolute;pointer-events:none}
+
+.m-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(10px,1.6cqw,20px) clamp(16px,3.4cqw,44px)}
+.m-nav img{height:clamp(30px,4.2cqw,56px);width:auto;max-width:60%}
+.m-nav nav{display:flex;gap:2.6cqw;font-size:max(13px,1.35cqw)}
+.m-menu{display:none;font-size:14px;font-weight:700;padding:12px 0}
+.m-main{position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:38cqw}
+.m-txt{position:relative;z-index:2;padding:clamp(20px,3.6cqw,52px) clamp(16px,3.4cqw,44px) clamp(40px,6cqw,80px)}
+.m-kick{display:inline-block;font-size:max(12px,1.15cqw);text-transform:uppercase;letter-spacing:.06em}
+.m-txt h4{font-size:clamp(40px,6.4cqw,92px);line-height:1;margin:.3em 0 .35em!important}
+.m-txt p{font-size:max(15px,1.6cqw);line-height:1.45;max-width:30em}
+.m-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:clamp(16px,2cqw,28px)!important;padding:0 24px;font-size:max(14px,1.3cqw);text-decoration:none}
+.m-strip{display:flex;flex-wrap:wrap;gap:6px 2.4cqw;padding:clamp(12px,1.6cqw,20px) clamp(16px,3.4cqw,44px);font-size:max(13px,1.4cqw)}
+@container (max-width:640px){
+  .m-nav nav{display:none}.m-menu{display:block}
+  .m-main{grid-template-columns:1fr}
+  .m-ph{aspect-ratio:4/3;min-height:0}
+  .m-txt{padding-bottom:36px}
+  .m-txt h4{font-size:clamp(40px,13cqw,64px)}
+}
+.m-poster .m-body,.m-post .m-body{position:absolute}
+.m-poster .m-body{left:7cqw;right:7cqw;bottom:5cqw}
+.m-poster h4{font-size:15cqw;line-height:.92}
+.m-poster .m-date{font-size:6cqw;line-height:1.1;margin:1.6cqw 0 2cqw!important}
+.m-poster .m-date small{font-size:max(11px,2.2cqw);letter-spacing:.06em;text-transform:uppercase;font-weight:400;margin-left:1cqw}
+.m-poster .m-prog{font-size:max(11px,3cqw);line-height:1.4}
+.m-poster .m-foot{height:7cqw;width:auto;margin-top:3.5cqw!important}
+.m-post .m-body{left:7cqw;right:7cqw;bottom:7cqw}
+.m-post h4{font-size:11cqw;line-height:.95}
+.m-post p{font-size:max(12px,3.6cqw);margin-top:1.4cqw!important}
+
+
+/* ================== LE TRAIT ================== */
+.k-trait .m-hero{background:#fff;color:#1A0F0C;font-family:"Alegreya Sans",sans-serif}
+.k-trait .m-nav nav,.k-trait .m-menu{font-weight:800}
+.k-trait .m-main{background:#D42A1C;color:#fff}
+.k-trait .m-kick{background:#FF8A1F;color:#1A0F0C;font-weight:800;padding:.5em .8em}
+.k-trait .m-txt h4{font-family:"Shrikhand",serif;font-weight:400;line-height:.98}
+.k-trait .m-txt p{font-size:max(16px,1.9cqw)}
+.k-trait .m-btn{background:#1A0F0C;color:#fff;font-weight:800}
+.k-trait .m-hero .orn.barre{left:-4%;width:108%;bottom:-2cqw;transform:rotate(-3.5deg);z-index:3}
+.k-trait .m-strip{color:#1A0F0C}.k-trait .m-strip b{color:#D42A1C;font-weight:800}
+.k-trait .m-poster{background:#D42A1C;color:#fff;font-family:"Alegreya Sans",sans-serif}
+.k-trait .m-poster .m-ph{position:absolute;left:0;right:0;top:0;height:50%}
+.k-trait .m-poster .orn.barre{width:150%;left:-20%;top:43%;transform:rotate(-6deg)}
+.k-trait .m-poster h4{font-family:"Shrikhand",serif;font-weight:400;font-size:14cqw}
+.k-trait .m-poster .m-date{font-weight:800;color:#1A0F0C;font-size:5cqw}
+.k-trait .m-post{background:#fff;font-family:"Alegreya Sans",sans-serif;color:#fff}
+.k-trait .m-post .m-ph{position:absolute;inset:0}
+.k-trait .m-post .orn.base{left:0;right:0;bottom:0;height:46%;background:#D42A1C}
+.k-trait .m-post .orn.barre{width:130%;left:-10%;top:50%;transform:rotate(-5deg)}
+.k-trait .m-post .orn.mk{right:5cqw;top:5cqw;width:11cqw}
+.k-trait .m-post h4{font-family:"Shrikhand",serif;font-weight:400;font-size:9.4cqw}
+
+/* ================== LE GAFFER ================== */
+.k-gaffer .m-hero{background:#141414;color:#fff;font-family:"Archivo",sans-serif}
+.k-gaffer .m-nav nav,.k-gaffer .m-menu{text-transform:uppercase;font-weight:600;letter-spacing:.04em}
+.k-gaffer .m-kick{font-size:max(18px,2.6cqw);font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:.02em}
+.k-gaffer .m-kick .tape{padding:.2em .5em .14em}
+.k-gaffer .m-txt h4{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(64px,11.5cqw,160px);line-height:.86}
+.k-gaffer .m-txt p{color:#ddd}
+.k-gaffer .m-btn{background:#FF8A00;color:#141414;font-weight:800;text-transform:uppercase}
+.k-gaffer .m-ph{margin:clamp(20px,5cqw,56px) clamp(16px,3.4cqw,44px) clamp(20px,5cqw,56px) 0;min-height:26cqw}
+.k-gaffer .orn.t1,.k-gaffer .orn.t2{width:max(72px,13cqw);height:max(18px,3.2cqw);background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat}
+.k-gaffer .m-hero .orn.t1{left:-3cqw;top:-1.4cqw;transform:rotate(-14deg)}
+.k-gaffer .m-hero .orn.t2{right:-3cqw;bottom:-1cqw;transform:rotate(-8deg)}
+.k-gaffer .m-strip{background:#1f1f1f;text-transform:uppercase;font-weight:800}
+.k-gaffer .m-strip b{color:#FF8A00}
+@container (max-width:640px){.k-gaffer .m-ph{margin:0 16px 32px;min-height:0}}
+.k-gaffer .m-poster{background:#141414;color:#fff;font-family:"Archivo",sans-serif}
+.k-gaffer .m-poster .m-ph{position:absolute;left:7cqw;top:8cqw;width:56cqw;aspect-ratio:1;transform:rotate(-3deg)}
+.k-gaffer .m-poster .orn.mk{width:42cqw;right:-5cqw;top:12cqw}
+.k-gaffer .m-poster .orn.t1{left:1cqw;top:6cqw;width:24cqw;height:6cqw;background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat;transform:rotate(-20deg)}
+.k-gaffer .m-poster h4{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:24cqw;line-height:.82}
+.k-gaffer .m-poster .m-date{display:inline-block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:9cqw;color:#141414;background:url(logos/le-gaffer/bande-orange.svg) center/100% 100% no-repeat;padding:1cqw 3cqw .6cqw;margin:2cqw 0 2.4cqw!important}
+.k-gaffer .m-poster .m-date small{color:#141414;font-family:"Archivo",sans-serif;font-weight:700}
+.k-gaffer .m-poster .m-prog{text-transform:uppercase;font-weight:600;color:#ddd;letter-spacing:.02em}
+.k-gaffer .m-poster .m-foot{height:6cqw}
+.k-gaffer .m-post{background:#FF8A00;color:#141414;font-family:"Archivo",sans-serif}
+.k-gaffer .m-post .m-ph{position:absolute;left:8cqw;top:8cqw;width:46cqw;aspect-ratio:1;transform:rotate(-3deg)}
+.k-gaffer .m-post .orn.t1{left:2cqw;top:6cqw;width:20cqw;height:5cqw;background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat;transform:rotate(-20deg)}
+.k-gaffer .m-post .orn.mk{right:7cqw;top:9cqw;width:30cqw}
+.k-gaffer .m-post h4{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:13.5cqw;line-height:.85}
+.k-gaffer .m-post p{font-weight:800;text-transform:uppercase}
+
+/* ================== LA PLACE LIBRE ================== */
+.k-place-libre .m-hero{background:#fff;color:#123622;font-family:"Atkinson Hyperlegible",sans-serif}
+.k-place-libre .m-nav nav,.k-place-libre .m-menu{font-weight:700}
+.k-place-libre .m-main{background:#123622;color:#fff}
+.k-place-libre .m-kick{color:#FF9A1F;font-weight:700}
+.k-place-libre .m-txt h4{font-family:"Young Serif",serif;font-weight:400;line-height:1.02}
+.k-place-libre .m-txt p{color:#f1f1f1}
+.k-place-libre .m-btn{background:#F2C200;color:#123622;font-weight:700;border-radius:99px;padding:0 28px}
+.k-place-libre .m-hero .m-ph{display:grid;place-items:center;min-height:40cqw}
+.k-place-libre .m-hero .m-img{inset:auto;position:relative;width:26cqw;height:26cqw;border-radius:50%}
+.k-place-libre .m-hero .orn.ring{left:50%;top:50%;width:46cqw;transform:translate(-50%,-50%)}
+.k-place-libre .m-strip{color:#123622;font-weight:700}.k-place-libre .m-strip b{color:#B01E2F}
+@container (max-width:640px){
+  .k-place-libre .m-hero .m-ph{aspect-ratio:auto;min-height:92cqw}
+  .k-place-libre .m-hero .m-img{width:46cqw;height:46cqw}
+  .k-place-libre .m-hero .orn.ring{width:84cqw}
+}
+.k-place-libre .m-poster{background:#123622;color:#fff;font-family:"Atkinson Hyperlegible",sans-serif}
+.k-place-libre .m-poster .m-ph{position:absolute;left:15cqw;right:15cqw;top:6cqw;aspect-ratio:1}
+.k-place-libre .m-poster .m-img{inset:23%;border-radius:50%}
+.k-place-libre .m-poster .orn.ring{inset:0;width:100%}
+.k-place-libre .m-poster h4{font-family:"Young Serif",serif;font-weight:400;font-size:12.5cqw;line-height:1}
+.k-place-libre .m-poster .m-date{font-family:"Young Serif",serif;color:#FF9A1F;font-size:7cqw}
+.k-place-libre .m-post{background:#fff;color:#123622;font-family:"Atkinson Hyperlegible",sans-serif}
+.k-place-libre .m-post .m-ph{position:absolute;left:14cqw;right:14cqw;top:2cqw;aspect-ratio:1}
+.k-place-libre .m-post .m-img{inset:23%;border-radius:50%}
+.k-place-libre .m-post .orn.ring{inset:0;width:100%}
+.k-place-libre .m-post .m-body{bottom:5cqw}
+.k-place-libre .m-post h4{font-family:"Young Serif",serif;font-weight:400;font-size:9cqw;color:#B01E2F}
+.k-place-libre .m-post p{font-weight:700}
+
+/* ================== STRATES, EN PLUS GRAS ================== */
+.k-strates .m-hero{background:#fff;color:#1E0B12;font-family:"Archivo",sans-serif}
+.k-strates .m-nav nav,.k-strates .m-menu{font-weight:500}
+.k-strates .m-main{background:#fff}
+.k-strates .m-kick{color:#B8300E;font-weight:700;letter-spacing:.12em}
+.k-strates .m-txt h4{font-family:"Young Serif",serif;font-weight:400;color:#4A1230;letter-spacing:-.01em;line-height:.98}
+.k-strates .m-btn{background:#B8300E;color:#fff;font-weight:700;border-radius:99px;padding:0 28px}
+.k-strates .m-hero .m-ph{margin:0 0 3cqw}
+.k-strates .m-hero .m-img,.k-strates .m-poster .m-img,.k-strates .m-post .m-img{clip-path:url(#strate)}
+.k-strates .m-strip{background:#4A1230;color:#fff}
+.k-strates .m-strip b{font-family:"Young Serif",serif;font-weight:400;font-size:max(16px,2.4cqw);color:#F29A1F}
+.k-strates .m-poster{background:#fff;color:#4A1230;font-family:"Archivo",sans-serif}
+.k-strates .m-poster .m-ph{position:absolute;left:0;right:0;top:26cqw;height:54cqw}
+.k-strates .m-poster .orn.mk{left:7cqw;top:7cqw;width:26cqw}
+.k-strates .m-poster h4{font-family:"Young Serif",serif;font-weight:400;font-size:15cqw;letter-spacing:-.02em;line-height:.88}
+.k-strates .m-poster .m-date{font-family:"Young Serif",serif;color:#B8300E;font-size:6cqw}
+.k-strates .m-poster .m-prog{font-weight:600}
+.k-strates .m-post{background:#F29A1F;color:#4A1230;font-family:"Archivo",sans-serif}
+.k-strates .m-post .m-ph{position:absolute;left:0;right:0;top:6cqw;height:58cqw}
+.k-strates .m-post .orn.mk{right:6cqw;bottom:5cqw;width:13cqw}
+.k-strates .m-post h4{font-family:"Young Serif",serif;font-weight:400;font-size:10cqw;line-height:.92}
+.k-strates .m-post .m-body{bottom:5cqw;right:22cqw}
+.k-strates .m-post p{font-weight:700}

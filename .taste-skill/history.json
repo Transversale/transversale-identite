@@ -1,0 +1,20 @@
+{
+  "palettes": [
+    "warm-paper-walnut"
+  ],
+  "types": [
+    "instrument"
+  ],
+  "dealt": [
+    "instrument",
+    "newsreader",
+    "onest"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-11T11:00:53.783Z",
+      "seed": "47a702eb"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "identité visuelle pour Transversale asbl",
+ "primary": "Comparer les trois pistes",
+ "rounds": 3,
+ "start": "2026-12-11T10:59:37.197Z",
+ "by": "gate.mjs --start"
+}

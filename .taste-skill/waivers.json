@@ -1,0 +1,17 @@
+[
+ {
+  "check": "no-visual",
+  "target": "section#comparer",
+  "reason": "tableau de comparaison des trois pistes (équivalent d'un tableau de specs) ; chaque colonne montre déjà le signe à 16, 24 et 48 px"
+ },
+ {
+  "check": "section-gaps",
+  "target": "section#traverse-usages / section#pavillon",
+  "reason": "à 390 la 2e rangée des usages montre l'affiche entière (ratio A3) et les avatars ; l'affiche ne peut pas grandir sans être coupée, l'écart restant est le bas du 2e écran"
+ },
+ {
+  "check": "section-gaps",
+  "target": "section#neuf-usages / section#comparer",
+  "reason": "à 390 la 2e rangée des usages montre l'affiche entière (ratio A3) et les avatars ; l'affiche ne peut pas grandir sans être coupée, l'écart restant est le bas du 2e écran"
+ }
+]

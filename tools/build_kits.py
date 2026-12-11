@@ -133,8 +133,23 @@ def mock_post(b):
   <div class="m-body"><h4>{t['post_t']}</h4><p>{t['post_s']}</p></div>
 </div>'''
 
+def mock_card(b):
+    s, d = b['slug'], b['dir']
+    r_lock = {'trait': 'lockup-white', 'gaffer': 'lockup-white', 'place-libre': 'lockup-color', 'strates': 'lockup-color'}[s]
+    extra = {'trait': '<img class="orn barre" src="%s/barre-orange.svg" alt="">' % d,
+             'gaffer': '<span class="orn t1"></span><span class="orn t2"></span>', 'place-libre': '', 'strates': ''}[s]
+    mk = {'trait': 'mark-white', 'gaffer': 'mark-white', 'place-libre': 'mark-white', 'strates': 'mark-white'}[s]
+    vextra = {'trait': '<img class="orn barre" src="%s/barre-vermillon.svg" alt="">' % d,
+              'gaffer': '<span class="orn t1"></span>', 'place-libre': '', 'strates': ''}[s]
+    return f'''<div class="m-cards">
+  <div class="frame m-card m-recto"><img class="m-lock" src="{d}/{r_lock}.svg" alt="Transversale">{extra}</div>
+  <div class="frame m-card m-verso">{vextra}<img class="m-mk" src="{d}/{mk}.svg" alt="">
+    <div class="m-id"><b>Prénom Nom</b><span>Chargé·e de projet · exemple</span></div>
+    <div class="m-co"><span>transversale.be</span><span>prenom.nom@transversale.be</span></div></div>
+</div>'''
+
 # ---------------------------------------------------------------- pages de mock (affichées dans des iframes)
-MOCK_TITLES = {'hero': 'Le site du mini-festival (exemple)', 'poster': 'L’affiche du mini-festival (exemple)', 'post': 'Le post réseaux du mini-festival (exemple)'}
+MOCK_TITLES = {'hero': 'Le site du mini-festival (exemple)', 'poster': 'L’affiche du mini-festival (exemple)', 'post': 'Le post réseaux du mini-festival (exemple)', 'card': 'La carte de visite (exemple)'}
 
 DUO = {'trait': ['#4A1230', '#E8361F', '#FFE6D5'], 'gaffer': ['#123622', '#0B8F96', '#D8F2EF'],
        'place-libre': ['#123622', '#4E8A3C', '#F2C200'], 'strates': ['#4A1230', '#D9481C', '#F29A1F']}
@@ -158,8 +173,8 @@ def strate_svg(b):
 MOCK_JS = """<script>(function(){function s(){var h=Math.ceil(document.documentElement.getBoundingClientRect().height);parent.postMessage({mockHeight:h},'*')}addEventListener('load',s);addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})()</script>"""
 
 def mock_page(b, kind):
-    body = {'hero': mock_hero, 'poster': mock_poster, 'post': mock_post}[kind](b)
-    js = MOCK_JS if kind == 'hero' else ''
+    body = {'hero': mock_hero, 'poster': mock_poster, 'post': mock_post, 'card': mock_card}[kind](b)
+    js = MOCK_JS if kind in ('hero', 'card') else ''
     return ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><base href="../"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="mocks.css"></head>\n'
             '<body class="k-%s">%s%s%s</body></html>\n') % (MOCK_TITLES[kind], b['slug'], strate_svg(b), body, js)
@@ -277,9 +292,21 @@ def kit_page(b, i):
       <div class="side">
         <h2>L’affiche et le post</h2>
         <p>Les mêmes éléments sur deux formats : le logo, la palette, la fonte.</p>
-        <a class="btn dark" href="{next_b['file']}">Direction suivante : {next_b['name'].split(',')[0]}</a>
       </div>
       <div class="duo-box"><div class="duo">{mock_frame(b, 'poster')}{mock_frame(b, 'post')}</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="split">
+      <div class="side">
+        <h2>La carte de visite</h2>
+        <p>Recto et verso, au format 85 × 55 mm.</p>
+        <a class="btn dark" href="{next_b['file']}">Direction suivante : {next_b['name'].split(',')[0]}</a>
+      </div>
+      {mock_frame(b, 'card')}
     </div>
   </div>
 </section>
@@ -329,6 +356,6 @@ if __name__ == '__main__':
     (ROOT / 'mocks').mkdir(exist_ok=True)
     for i, b in enumerate(BRANDS):
         (ROOT / b['file']).write_text(kit_page(b, i))
-        for kind in ('hero', 'poster', 'post'):
+        for kind in ('hero', 'poster', 'post', 'card'):
             (ROOT / 'mocks' / ('%s-%s.html' % (b['slug'], kind))).write_text(mock_page(b, kind))
     print('ok')

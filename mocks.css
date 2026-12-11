@@ -45,6 +45,38 @@ img{display:block;max-width:100%}
 .m-post p{font-size:max(12px,3.6cqw);margin-top:1.4cqw!important}
 
 
+/* carte de visite : recto et verso, 85 x 55 mm */
+.m-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;background:#f2f2f2}
+@media (max-width:560px){.m-cards{grid-template-columns:1fr}}
+.m-card{aspect-ratio:85/55}
+.m-card *{margin:0}
+.m-lock{position:absolute;left:50%;top:50%;width:72cqw;transform:translate(-50%,-50%)}
+.m-mk{position:absolute;right:7cqw;top:7cqw;width:12cqw}
+.m-id{position:absolute;left:8cqw;bottom:20cqw}
+.m-id b{display:block;font-size:7cqw;line-height:1.1}
+.m-id span{display:block;font-size:max(11px,3.6cqw);margin-top:1.4cqw}
+.m-co{position:absolute;left:8cqw;bottom:7cqw;display:flex;flex-direction:column;gap:.6cqw;font-size:max(11px,3.6cqw)}
+.k-trait .m-recto{background:#4A1230}
+.k-trait .m-recto .orn.barre{width:130%;left:-15%;top:64%;transform:rotate(-4deg)}
+.k-trait .m-verso{background:#fff;color:#4A1230;font-family:"Alegreya Sans",sans-serif}
+.k-trait .m-verso .m-mk{display:none}
+.k-trait .m-verso .orn.barre{width:130%;left:-15%;top:-6%;transform:rotate(-4deg)}
+.k-trait .m-id b{font-family:"Shrikhand",serif;font-weight:400}
+.k-gaffer .m-recto{background:#123622}
+.k-gaffer .m-card .orn.t1,.k-gaffer .m-card .orn.t2{width:26cqw;height:6cqw;background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat}
+.k-gaffer .m-recto .orn.t1{left:-3cqw;top:7cqw;transform:rotate(-14deg)}
+.k-gaffer .m-recto .orn.t2{right:-3cqw;bottom:8cqw;transform:rotate(-10deg)}
+.k-gaffer .m-verso{background:#FF9A1F;color:#123622;font-family:"Archivo",sans-serif}
+.k-gaffer .m-verso .orn.t1{right:-3cqw;top:6cqw;transform:rotate(14deg)}
+.k-gaffer .m-verso .m-mk{display:none}
+.k-gaffer .m-id b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:9cqw}
+.k-place-libre .m-recto{background:#fff}
+.k-place-libre .m-verso{background:#123622;color:#fff;font-family:"Atkinson Hyperlegible",sans-serif}
+.k-place-libre .m-id b{font-family:"Young Serif",serif;font-weight:400}
+.k-strates .m-recto{background:#fff}
+.k-strates .m-verso{background:#4A1230;color:#fff;font-family:"Archivo",sans-serif}
+.k-strates .m-id b{font-family:"Young Serif",serif;font-weight:400}
+
 /* Une seule logique par maquette : un fond uni, une photo en duotone aux couleurs de la marque, un ornement de marque. */
 
 /* ================== LE TRAIT : fond blanc, photo prune et vermillon, une barre ================== */

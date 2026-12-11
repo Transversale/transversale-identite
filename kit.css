@@ -79,6 +79,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:800;letter-spaci
 /* mises en situation : cadres d'iframes */
 .mock{display:block;width:100%;border:0;background:transparent}
 .mock-hero{height:640px}
+.mock-card{height:270px}
 .split{display:grid;grid-template-columns:calc(5 * (100% + 24px) / 12 - 24px) 1fr;gap:24px;align-items:start}
 .split .side h2{margin-bottom:16px}
 .split .side p{margin:0 0 8px;font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:24em}

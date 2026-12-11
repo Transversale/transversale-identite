@@ -38,23 +38,23 @@ PHOTO_HERO, PHOTO_AFF, PHOTO_POST = 'photos/potlatch32.jpg', 'photos/potlatch-to
 BRANDS = [
  dict(
   slug='trait', file='trait.html', dir='logos/le-trait', n=1, name='Le Trait', desc='lettrage au pinceau',
-  symbol="Le nom est écrit au pinceau, en minuscules. La barre du premier t part en biais et passe au-dessus de tout le mot : c’est elle, la transversale. Seule, elle traverse une page, une affiche ou une photo.",
-  dark=('Suie', '#1A0F0C'), ink='#1A0F0C', ink_name='suie',
-  palette=[('Vermillon', '#D42A1C', 'fond et lettrage'), ('Orange pinceau', '#FF8A1F', 'la barre'),
-           ('Brique', '#7E1D12', 'texte sur blanc'), ('Suie', '#1A0F0C', 'encre'), ('Blanc', '#FFFFFF', 'fond')],
+  symbol="Le nom est écrit au pinceau, en minuscules, couleur prune. La barre vermillon du premier t part en biais et passe au-dessus de tout le mot : c’est elle, la transversale. Seule, elle traverse une page, une affiche ou une photo.",
+  dark=('Prune', '#4A1230'), ink='#4A1230', ink_name='prune',
+  palette=[('Prune', '#4A1230', 'lettrage et fond'), ('Vermillon', '#E8361F', 'la barre'),
+           ('Orange', '#FF9A1F', 'accent'), ('Sarcelle', '#0B8F96', 'accent froid'), ('Blanc', '#FFFFFF', 'fond')],
   title_font=('Shrikhand', 'Google Fonts, OFL'), text_font=('Alegreya Sans', 'Google Fonts, OFL'),
  ),
  dict(
   slug='gaffer', file='gaffer.html', dir='logos/le-gaffer', n=2, name='Le Gaffer', desc='bandes de scène',
-  symbol="Sur une scène, on marque au gaffer l’endroit où chacun se place. Trois bandes déchirées se croisent au même point : créer, transmettre, accompagner.",
-  dark=('Noir plateau', '#141414'), ink='#141414', ink_name='noir plateau',
-  palette=[('Noir plateau', '#141414', 'fond'), ('Rouge gaffer', '#E8361F', 'bande'), ('Orange fluo', '#FF8A00', 'repère, bouton'),
-           ('Bordeaux', '#B0182F', 'bande, jamais texte sur noir'), ('Blanc', '#FFFFFF', 'texte sur noir')],
+  symbol="Sur une scène, on marque au gaffer l’endroit où chacun se place. Trois bandes déchirées, sarcelle, vermillon et orange, se croisent au même point : créer, transmettre, accompagner.",
+  dark=('Vert plateau', '#123622'), ink='#123622', ink_name='vert plateau',
+  palette=[('Vert plateau', '#123622', 'fond'), ('Vermillon', '#E8361F', 'bande'), ('Sarcelle', '#0B8F96', 'bande'),
+           ('Orange fluo', '#FF9A1F', 'repère, bouton'), ('Blanc', '#FFFFFF', 'texte sur vert')],
   title_font=('Big Shoulders Display', 'Google Fonts, OFL'), text_font=('Archivo', 'Google Fonts, OFL'),
  ),
  dict(
   slug='place-libre', file='place-libre.html', dir='logos/la-place-libre', n=3, name='La Place libre', desc='cercle de pastilles',
-  symbol="Sur les photos des balades contées, le public est assis en cercle dans l’herbe autour de la conteuse. Le mark garde ce cercle : huit pastilles découpées aux ciseaux, et une place vide pour qui arrive.",
+  symbol="Sur les photos des balades contées, le public est assis en cercle dans l’herbe autour de la conteuse. Le mark garde ce cercle : huit pastilles découpées aux ciseaux, rouges, roses, jaunes et vertes comme l’herbe, et une place vide pour qui arrive.",
   dark=('Vert pelouse', '#123622'), ink='#123622', ink_name='vert pelouse',
   palette=[('Vert pelouse', '#123622', 'fond'), ('Vermillon', '#E8361F', 'pastille'), ('Orange', '#FF9A1F', 'titres sur vert'),
            ('Grenat', '#B01E2F', 'nom, titres sur blanc'), ('Rose', '#FF6F91', 'pastille'), ('Jaune', '#F2C200', 'bouton')],
@@ -89,13 +89,13 @@ def img(b, f, cls='', alt=''):
 def orn(b, where):
     s, d = b['slug'], b['dir']
     if s == 'trait':
-        return {'hero': f'<img class="orn barre" src="{d}/barre-orange.svg" alt="">',
+        return {'hero': f'<img class="orn barre" src="{d}/barre-vermillon.svg" alt="">',
                 'poster': f'<img class="orn barre" src="{d}/barre-orange.svg" alt="">',
                 'post': f'<i class="orn base"></i><img class="orn barre" src="{d}/barre-orange.svg" alt=""><img class="orn mk" src="{d}/mark-white.svg" alt="">'}[where]
     if s == 'gaffer':
         return {'hero': '<span class="orn t1"></span><span class="orn t2"></span>',
                 'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt=""><span class="orn t1"></span>',
-                'post': f'<span class="orn t1"></span><img class="orn mk" src="{d}/mark-bw.svg" alt="">'}[where]
+                'post': f'<span class="orn t1"></span><img class="orn mk" src="{d}/mark-white.svg" alt="">'}[where]
     if s == 'place-libre':
         return f'<img class="orn ring" src="{d}/mark-color.svg" alt="">'
     return {'hero': '', 'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt="">',
@@ -136,11 +136,24 @@ def mock_post(b):
 # ---------------------------------------------------------------- pages de mock (affichées dans des iframes)
 MOCK_TITLES = {'hero': 'Le site du mini-festival (exemple)', 'poster': 'L’affiche du mini-festival (exemple)', 'post': 'Le post réseaux du mini-festival (exemple)'}
 
+DUO = {'trait': ['#4A1230', '#E8361F', '#FFE6D5'], 'gaffer': ['#123622', '#0B8F96', '#D8F2EF'],
+       'place-libre': ['#123622', '#4E8A3C', '#F2C200'], 'strates': ['#4A1230', '#D9481C', '#F29A1F']}
+
+def duo_svg(b):
+    cols = [[int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)] for h in DUO[b['slug']]]
+    f = ''.join('<feFuncR type="table" tableValues="%s"/>' % ' '.join('%.3f' % c[0] for c in cols)
+                + '<feFuncG type="table" tableValues="%s"/>' % ' '.join('%.3f' % c[1] for c in cols)
+                + '<feFuncB type="table" tableValues="%s"/>' % ' '.join('%.3f' % c[2] for c in cols) for _ in [0])
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duo" color-interpolation-filters="sRGB">'
+            '<feColorMatrix type="matrix" values="0.33 0.59 0.11 0 0  0.33 0.59 0.11 0 0  0.33 0.59 0.11 0 0  0 0 0 1 0"/>'
+            '<feComponentTransfer>%s</feComponentTransfer></filter></svg>' % f)
+
 def strate_svg(b):
-    if b['slug'] != 'strates':
-        return ''
-    clip = (ROOT / 'logos/strates/_clip.txt').read_text().strip()
-    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="strate" clipPathUnits="objectBoundingBox"><path d="%s"/></clipPath></svg>' % clip
+    out = duo_svg(b)
+    if b['slug'] == 'strates':
+        clip = (ROOT / 'logos/strates/_clip_soft.txt').read_text().strip()
+        out += '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="strate" clipPathUnits="objectBoundingBox"><path d="%s"/></clipPath></svg>' % clip
+    return out
 
 MOCK_JS = """<script>(function(){function s(){var h=Math.ceil(document.documentElement.getBoundingClientRect().height);parent.postMessage({mockHeight:h},'*')}addEventListener('load',s);addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})()</script>"""
 
@@ -221,7 +234,7 @@ def kit_page(b, i):
 
 <section class="intro hero" data-enter>
   <div class="wrap">
-    <img class="hero__bg" src="{d}/mark-white.svg" alt="">
+    <img class="hero__bg" src="{d}/mark-color.svg" alt="">
     <div class="hero-text">
       <p class="num">Direction {b['n']} sur 4</p>
       <h1>{b['name']}, direction d’identité</h1>
@@ -280,20 +293,8 @@ def kit_page(b, i):
 '''
 
 def home():
-    cards = []
-    marks = ''.join(f'<li><a href="{b["file"]}" aria-label="Kit {b["n"]}, {b["name"]}"><img src="{b["dir"]}/mark-white.svg" alt=""></a></li>' for b in BRANDS)
-    for b in BRANDS:
-        d = b['dir']
-        chips = ''.join(f'<i style="background:{hx}"></i>' for n, hx, _ in b['palette'])
-        cards.append(f'''<li class="card c-{b['slug']}">
-  <div class="body">
-  <span class="head"><span class="num">{b['n']}</span><span class="h">{b['name']}</span><span class="desc">{b['desc']}</span></span>
-  <span class="c-mark"><img src="{d}/mark-color.svg" alt="Mark {b['name']}"></span>
-  <span class="c-lock"><img src="{d}/lockup-color.svg" alt="Lockup {b['name']}"></span>
-  <span class="chips">{chips}</span>
-  <span class="fonts"><span class="tf">{b['title_font'][0]}</span><span class="xf">{b['text_font'][0]}</span></span>
-  </div>
-  <a class="go btn" href="{b['file']}" aria-label="Ouvrir le kit {b['n']}, {b['name']}">Ouvrir le kit</a></li>''')
+    marks = ''.join('<li><a href="%s" aria-label="Direction %d, %s"><img src="%s/mark-color.svg" alt=""></a></li>' % (x['file'], x['n'], x['name'], x['dir']) for x in BRANDS)
+    cards = ''.join('<li class="card c-%s"><div class="body"><span class="c-mark"><img src="%s/mark-color.svg" alt=""></span><a class="h" href="%s">%s</a></div></li>' % (x['slug'], x['dir'], x['file'], x['name']) for x in BRANDS)
     return HEAD.format(title='Transversale · 4 brand kits', icon='logos/le-trait/mark-color.svg',
         desc='Quatre propositions d’identité pour Transversale asbl : Le Trait, Le Gaffer, La Place libre, Strates.') + f'''<body class="home">
 <script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -312,7 +313,7 @@ def home():
 <section id="choix" class="alt">
   <div class="wrap">
     <h2>Les 4 choix</h2>
-    <ul class="cards">{''.join(cards)}</ul>
+    <ul class="cards">{cards}</ul>
   </div>
 </section>
 </main>

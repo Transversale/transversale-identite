@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" fill="none" role="img" aria-label="Transversale asbl — Lockup 01 : Les Strates Vivantes (Dual-Tone, lettrage dessiné à la main)">
+  <g transform="translate(6, 8) scale(0.86)">
+    <path d="M18 33C36 24 62 22 96 29C101 30 103 36 99 40C96 43 91 44 85 42C59 36 39 38 23 45C17 48 12 43 13 38C14 35 15 34 18 33Z" fill="#2D1D16"/>
+    <path d="M14 66C34 54 66 47 104 51C109 52 111 58 107 63C104 66 99 67 93 66C63 62 38 67 21 78C16 81 10 77 11 71C11 69 12 67 14 66Z" fill="#D95525"/>
+    <path d="M24 91C45 83 72 82 99 88C104 89 105 95 101 99C98 102 93 102 88 101C67 96 46 97 29 103C23 105 18 101 19 96C20 93 21 92 24 91Z" fill="#2D1D16"/>
+    <circle cx="93" cy="21" r="6" fill="#D95525"/>
+  </g>
+  <!-- Lettrage dessiné à la main : Transversale -->
+  <g transform="translate(116, 18)" stroke="#2D1D16" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- T -->
+    <path d="M8 21C20 16 35 17 47 15"/>
+    <path d="M28 18C27 33 26 47 27 60"/>
+    <!-- r -->
+    <path d="M48 38L48 60"/>
+    <path d="M48 46C51 38 58 36 63 39"/>
+    <!-- a -->
+    <path d="M88 41C83 35 71 37 69 48C67 58 75 62 83 58C87 56 89 50 89 40L90 60"/>
+    <!-- n -->
+    <path d="M99 39L99 60"/>
+    <path d="M99 47C103 37 116 36 118 46L119 60"/>
+    <!-- s -->
+    <path d="M143 41C137 36 128 38 128 44C128 50 144 49 144 56C144 61 133 63 126 59"/>
+    <!-- v -->
+    <path d="M151 39C155 50 159 57 161 60C164 55 168 47 172 38"/>
+    <!-- e -->
+    <path d="M178 49C186 49 195 47 196 43C197 38 190 36 183 39C176 42 175 54 181 59C187 63 194 61 197 57"/>
+    <!-- r -->
+    <path d="M206 39L206 60"/>
+    <path d="M206 47C209 38 216 36 221 39"/>
+    <!-- s -->
+    <path d="M242 41C236 36 227 38 227 44C227 50 243 49 243 56C243 61 232 63 225 59"/>
+    <!-- a -->
+    <path d="M270 41C265 35 253 37 251 48C249 58 257 62 265 58C269 56 271 50 271 40L272 60"/>
+    <!-- l -->
+    <path d="M282 18C281 34 281 48 283 59C284 61 287 61 289 59"/>
+    <!-- e -->
+    <path d="M295 49C303 49 312 47 313 43C314 38 307 36 300 39C293 42 292 54 298 59C304 63 311 61 314 57"/>
+  </g>
+  <!-- Trait organique terracotta + asbl -->
+  <path d="M126 91C185 87 260 88 330 92" stroke="#D95525" stroke-width="3.5" stroke-linecap="round"/>
+  <g transform="translate(345, 79)" stroke="#D95525" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 6C9 3 3 4 2 10C1 15 6 17 10 15C12 14 13 10 13 5L14 16"/>
+    <path d="M28 6C24 3 19 4 19 8C19 11 28 11 28 14C28 17 22 18 18 16"/>
+    <path d="M35 0L35 16M35 9C38 5 44 5 45 10C46 15 41 18 35 15"/>
+    <path d="M52 0C52 6 52 12 53 16"/>
+  </g>
+</svg>

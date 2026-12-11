@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Transversale asbl — Proposition 01 : Les Strates Vivantes (Dual-Tone)">
+  <!-- Strate supérieure : Créer (Terre Brûlée) -->
+  <path d="M18 33C36 24 62 22 96 29C101 30 103 36 99 40C96 43 91 44 85 42C59 36 39 38 23 45C17 48 12 43 13 38C14 35 15 34 18 33Z" fill="#2D1D16"/>
+  <!-- Strate médiane transversale : Transmettre (Terracotta) -->
+  <path d="M14 66C34 54 66 47 104 51C109 52 111 58 107 63C104 66 99 67 93 66C63 62 38 67 21 78C16 81 10 77 11 71C11 69 12 67 14 66Z" fill="#D95525"/>
+  <!-- Strate inférieure : Accompagner (Terre Brûlée) -->
+  <path d="M24 91C45 83 72 82 99 88C104 89 105 95 101 99C98 102 93 102 88 101C67 96 46 97 29 103C23 105 18 101 19 96C20 93 21 92 24 91Z" fill="#2D1D16"/>
+  <!-- Éclat / Point de rencontre -->
+  <circle cx="93" cy="21" r="6" fill="#D95525"/>
+</svg>

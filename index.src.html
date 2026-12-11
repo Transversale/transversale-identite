@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transversale, le mélange</title>
+<link rel="icon" href="marques/p2-symbole-couleur.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Archivo:wdth,wght@62..125,100..900&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E0B12; --mute:#6A5860; --line:#E9DEE2; --paper:#FFFFFF; --wash:#F7F2F4;
+  /* piste 1 */
+  --p1-prune:#4A1230; --p1-terra:#D9481C; --p1-terra-txt:#B8300E; --p1-ocre:#F29A1F; --p1-sarc:#0B8F96;
+  /* piste 2 */
+  --p2-verm:#E5310F; --p2-verm-txt:#C42A0C; --p2-prune:#3A0B24; --p2-orange:#FF8A1F; --p2-rose:#F6C4D6;
+  /* piste 3 */
+  --p3-1:#E5310F; --p3-2:#FF8A1F; --p3-3:#0B8F96; --p3-4:#3A0B24; --p3-5:#FFC21A; --p3-6:#C8175D; --p3-7:#9A5428; --p3-8:#3C7A35; --p3-9:#2741A6;
+  --sans:'Archivo',system-ui,sans-serif;
+  --serif:'Young Serif',Georgia,serif;
+  --wide:'Anybody','Archivo',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.cond{font-family:var(--sans);font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:.005em}
+.small{font-size:13px;color:var(--mute)}
+h2,h3,h4{margin:0}
+
+/* barre de navigation du document */
+.docnav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.docnav .wrap{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+.docnav b{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:18px;letter-spacing:.01em;margin-right:auto}
+.docnav a{text-decoration:none;font-size:14px;color:var(--mute)}
+.docnav a:hover{color:var(--ink)}
+
+/* ouverture */
+.open{padding:64px 0 40px}
+.open h1{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(48px,9vw,128px);line-height:.88;margin:0 0 24px;letter-spacing:-.005em}
+.open h1 span{color:var(--p2-verm)}
+.open p{max-width:640px;font-size:18px;margin:0 0 12px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.ladder a{display:block;padding:16px 16px 18px 0;text-decoration:none;border-right:1px solid var(--line)}
+.ladder a+a{padding-left:16px}
+.ladder a:last-child{border-right:0}
+.ladder em{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.ladder strong{font-size:20px;display:block;margin:2px 0 6px}
+.ladder img{height:64px;width:auto}
+
+/* recette */
+.recette{background:var(--wash);padding:56px 0}
+.sec-title{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(34px,5vw,60px);line-height:.92;margin:0 0 10px}
+.sec-lead{max-width:680px;margin:0 0 32px;color:var(--ink)}
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.ref{background:var(--paper);display:grid;grid-template-rows:auto 1fr}
+.ref figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#ddd;position:relative}
+.ref figure img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ref figure.duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#fff;gap:10px;padding:18px}
+.ref figure.duo img{object-fit:contain;height:auto}
+.ref .txt{padding:18px 20px 22px}
+.ref h3{font-size:20px;margin-bottom:2px}
+.ref .why{font-size:13px;color:var(--mute);margin:0 0 10px}
+.ref p{margin:0 0 8px;font-size:15px}
+.ref p b{font-weight:700}
+
+/* piste */
+.piste{padding:72px 0 40px;border-top:1px solid var(--line)}
+.piste-head{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:40px}
+.piste-num{font-stretch:62%;font-weight:900;font-size:clamp(90px,14vw,180px);line-height:.78}
+.piste-head h2{font-size:clamp(30px,4.4vw,54px);line-height:1;margin-bottom:10px}
+.piste-head .pos{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px;font-weight:600}
+.piste-head p{margin:0;max-width:720px}
+.block{margin:0 0 56px}
+.block>h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:20px;display:flex;justify-content:space-between;gap:16px}
+.block>h3 span{font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:720px;margin:12px 0 0}
+
+/* marque */
+.marks{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;padding:28px;min-height:220px;border:1px solid var(--line);background:#fff}
+.tile .lab{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--mute)}
+.tile.dark .lab,.tile.photo .lab{color:rgba(255,255,255,.85)}
+.tile.photo{background-size:cover;background-position:center;border:0}
+.tile.photo::before{content:"";position:absolute;inset:0;background:rgba(20,6,12,.38)}
+.tile.photo img{position:relative}
+.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+
+/* lisibilité */
+.legi{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;padding:24px;border:1px solid var(--line)}
+.legi figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.legi figcaption{font-size:12px;color:var(--mute)}
+.legi.dark{background:var(--ink);border-color:var(--ink)}
+.legi.dark figcaption{color:#cbb9c0}
+.tabs{display:flex;gap:2px;margin-top:12px;background:#DED6DA;padding:8px 8px 0;border-radius:8px 8px 0 0;max-width:560px}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;padding:8px 12px;font:13px/1 system-ui,sans-serif;color:#333;min-width:0}
+.tab.off{background:transparent;color:#555}
+.tab img{width:16px;height:16px}
+.legi-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+
+/* typo */
+.typo{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.spec{border:1px solid var(--line);padding:24px 26px}
+.spec .name{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.spec .big{font-size:clamp(40px,6vw,76px);line-height:.95;margin-bottom:14px}
+.spec p{margin:0 0 8px}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sw{border:1px solid var(--line)}
+.sw .chip{height:96px;display:flex;align-items:flex-end;padding:8px 10px;font-weight:700;font-size:22px}
+.sw .meta{padding:10px;font-size:13px;line-height:1.45}
+.sw .meta b{display:block;font-size:14px}
+.sw code{font:12px/1.4 ui-monospace,Menlo,monospace}
+.ok{color:#1d6b35;font-weight:600}.mid{color:#8a5a00;font-weight:600}.ko{color:#a3201a;font-weight:600}
+
+/* maquettes */
+.mocks{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}
+.mock-cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.frame{container-type:inline-size;position:relative;overflow:hidden;border:1px solid var(--line);background:#fff}
+.hero{aspect-ratio:16/10.4}
+.poster{aspect-ratio:297/420;box-shadow:0 1px 0 var(--line)}
+.social{aspect-ratio:1/1}
+.vdb{display:inline-flex;align-items:center;justify-content:center;border:1px dashed currentColor;font:600 1cqw/1.1 var(--sans);padding:.5cqw .9cqw;text-transform:none;letter-spacing:0;opacity:.95}
+.sig{border:1px solid var(--line);padding:22px;background:#fff;font:14px/1.45 Arial,Helvetica,sans-serif;color:#222}
+.sig table{border-collapse:collapse}
+.sig td{vertical-align:top;padding:0}
+.avatars{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;border:1px solid var(--line);padding:22px}
+.av{border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* ---------- PISTE 1 ---------- */
+#piste-1 .piste-num{color:var(--p1-terra)}
+#piste-1 .piste-head h2{font-family:var(--serif);font-weight:400}
+.h1-nav{position:absolute;left:0;right:0;top:0;height:7.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3.4cqw;border-bottom:1px solid #eee}
+.h1-nav img{height:4.4cqw;width:auto}
+.h1-nav nav{display:flex;gap:2.6cqw;font:500 1.25cqw/1 var(--sans)}
+.h1-main{position:absolute;top:7.2cqw;left:0;right:0;height:31cqw;display:grid;grid-template-columns:47% 53%}
+.h1-main .l{padding:4cqw 2cqw 0 3.4cqw}
+.kick{font:700 1.05cqw/1 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.h1-main h4{font:400 6.2cqw/.98 var(--serif);color:var(--p1-prune);margin:1.4cqw 0 1.4cqw;letter-spacing:-.01em}
+.h1-main .meta{font:500 1.45cqw/1.35 var(--sans)}
+.h1-main .btn{display:inline-block;margin-top:2.2cqw;background:var(--p1-terra-txt);color:#fff;font:700 1.25cqw/1 var(--sans);padding:1.2cqw 2.2cqw;border-radius:2cqw}
+.h1-main svg{width:100%;height:100%}
+.h1-agenda{position:absolute;left:0;right:0;bottom:4.2cqw;top:38.2cqw;background:var(--p1-prune);color:#fff;padding:2.2cqw 3.4cqw}
+.h1-agenda .mo{display:flex;justify-content:space-between;align-items:baseline;font:400 3.4cqw/1 var(--serif);margin-bottom:1.2cqw}
+.h1-agenda .mo span{font:600 1.1cqw/1 var(--sans);color:var(--p1-ocre);text-transform:uppercase;letter-spacing:.1em}
+.h1-row{display:grid;grid-template-columns:13cqw 1fr 16cqw 12cqw;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding:1.15cqw 0;font:500 1.35cqw/1.2 var(--sans)}
+.h1-row .d{font:400 2.1cqw/1 var(--serif);color:var(--p1-ocre)}
+.h1-row .t{font-weight:700;font-size:1.6cqw}
+.h1-row .tag{justify-self:end;border:1.5px solid var(--p1-ocre);color:var(--p1-ocre);border-radius:2cqw;padding:.45cqw 1cqw;font-size:1cqw;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.h1-foot{position:absolute;left:0;right:0;bottom:0;height:4.2cqw;display:flex;align-items:center;gap:1.4cqw;padding:0 3.4cqw;font:500 1.05cqw/1 var(--sans);color:var(--mute)}
+
+.p1-poster{background:#fff;color:var(--p1-prune)}
+.p1-poster .sym{position:absolute;left:-6cqw;top:-4cqw;width:62cqw}
+.p1-poster .dates{position:absolute;right:6cqw;top:8cqw;text-align:right;font:400 9cqw/.9 var(--serif);color:var(--p1-terra-txt)}
+.p1-poster .dates small{display:block;font:700 2.6cqw/1.2 var(--sans);color:var(--p1-prune);text-transform:uppercase;letter-spacing:.1em;margin-top:2cqw}
+.p1-poster h4{position:absolute;left:6cqw;right:6cqw;top:55cqw;font:400 15.5cqw/.86 var(--serif);letter-spacing:-.02em}
+.p1-poster .ph{position:absolute;left:0;right:0;top:83cqw;height:33cqw}
+.p1-poster .prog{position:absolute;left:6cqw;right:6cqw;top:117cqw;font:600 2.6cqw/1.45 var(--sans)}
+.p1-poster .prog b{color:var(--p1-terra-txt)}
+.p1-poster .bot{position:absolute;left:6cqw;right:6cqw;bottom:4cqw;display:flex;justify-content:space-between;align-items:center;font:500 2.1cqw/1.3 var(--sans);color:var(--p1-prune)}
+.p1-poster .bot img{height:9cqw;width:auto}
+.p1-poster .vdb{font-size:2cqw;padding:1cqw 1.6cqw}
+
+.p1-social{background:var(--p1-ocre);color:var(--p1-prune)}
+.p1-social .ph{position:absolute;left:0;right:0;top:6cqw;height:58cqw}
+.p1-social h4{position:absolute;left:7cqw;right:7cqw;top:66cqw;font:400 11cqw/.92 var(--serif)}
+.p1-social .meta{position:absolute;left:7cqw;bottom:6cqw;font:700 3.6cqw/1.2 var(--sans)}
+.p1-social .sym{position:absolute;right:6cqw;bottom:5cqw;width:13cqw}
+
+/* ---------- PISTE 2 ---------- */
+#piste-2 .piste-num{color:var(--p2-verm)}
+#piste-2 .piste-head h2{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.9}
+.h2{background:var(--p2-verm);color:#fff}
+.h2-nav{position:absolute;top:0;left:0;right:0;height:7cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3cqw}
+.h2-nav img{height:4cqw;width:auto}
+.h2-nav nav{display:flex;gap:1.6cqw;font:900 1.7cqw/1 var(--sans);font-stretch:62%;text-transform:uppercase}
+.h2-nav nav i{font-style:normal;opacity:.55}
+.h2-top{position:absolute;top:7cqw;left:0;right:0;height:25cqw;display:grid;grid-template-columns:58% 42%}
+.h2-top .l{padding:1.5cqw 3cqw}
+.h2-top .kick{color:var(--p2-rose)}
+.h2-top h4{font:900 9.6cqw/.84 var(--sans);font-stretch:62%;text-transform:uppercase;margin:1cqw 0 1.2cqw;letter-spacing:-.005em}
+.h2-top .meta{font:900 2.3cqw/1.05 var(--sans);font-stretch:62%;text-transform:uppercase;color:var(--p2-prune)}
+.h2-top .ph{background-size:cover;background-position:center 30%}
+.h2-ag{position:absolute;left:0;right:0;top:34cqw;bottom:4.4cqw;padding:1.3cqw 3cqw 0;}
+.h2-ag .mo{display:flex;justify-content:space-between;font:900 4.6cqw/.9 var(--sans);font-stretch:62%;text-transform:uppercase;margin-bottom:.8cqw}
+.band{position:relative;display:grid;grid-template-columns:15cqw 1fr 18cqw 3cqw;align-items:center;height:5.8cqw;padding:0 6cqw 0 2.4cqw;margin-bottom:.7cqw;background-size:100% 100%;background-repeat:no-repeat;font:900 2.25cqw/1 var(--sans);font-stretch:62%;text-transform:uppercase}
+.band .d{font-size:2.6cqw}
+.band .lieu{font-family:var(--sans);font-stretch:100%;font-weight:600;text-transform:none;font-size:1.25cqw}
+.band .go{justify-self:end;font-size:2.4cqw}
+.band.prune{background-image:url(marques/p2-bande-prune.svg);color:#fff;margin-right:4cqw}
+.band.orange{background-image:url(marques/p2-bande-orange.svg);color:var(--p2-prune);margin-left:5cqw}
+.band.rose{background-image:url(marques/p2-bande-rose.svg);color:var(--p2-prune);margin-right:9cqw}
+.band.blanc{background-image:url(marques/p2-bande-blanc.svg);color:var(--p2-verm-txt);margin-left:2cqw;margin-right:2cqw}
+.h2-foot{position:absolute;left:0;right:0;bottom:0;height:4.4cqw;background:#fff;color:var(--p2-prune);display:flex;align-items:center;gap:1.4cqw;padding:0 3cqw;font:600 1.1cqw/1 var(--sans)}
+
+.p2-poster{background:var(--p2-verm);color:#fff}
+.p2-poster .lock{position:absolute;left:5cqw;top:5cqw;width:63cqw}
+.p2-poster .yr{position:absolute;right:5cqw;top:6cqw;text-align:right;font:900 5cqw/.9 var(--sans);font-stretch:62%;color:var(--p2-prune)}
+.p2-poster h4{position:absolute;left:5cqw;right:5cqw;top:62cqw;font:900 19.5cqw/.82 var(--sans);font-stretch:62%;text-transform:uppercase}
+.p2-poster .ph{position:absolute;left:5cqw;right:28cqw;top:98cqw;height:27cqw;background-size:cover;background-position:center}
+.p2-poster .side{position:absolute;right:5cqw;top:98cqw;width:21cqw;font:900 3.3cqw/1.02 var(--sans);font-stretch:62%;text-transform:uppercase;color:var(--p2-prune)}
+.p2-poster .side span{color:#fff}
+.p2-poster .bot{position:absolute;left:0;right:0;bottom:0;height:12cqw;background:#fff;color:var(--p2-prune);display:flex;align-items:center;justify-content:space-between;padding:0 5cqw;font:600 1.9cqw/1.3 var(--sans)}
+.p2-poster .vdb{font-size:1.9cqw;padding:1cqw 1.6cqw}
+
+.p2-social{background:var(--p2-prune)}
+.p2-social .st{position:absolute;left:6cqw;right:6cqw;top:8cqw}
+.p2-social .sb{display:inline-block;padding:0 10cqw 0 5cqw;height:23cqw;background-size:100% 100%;font:900 15.5cqw/1 var(--sans);font-stretch:62%;text-transform:uppercase;margin-bottom:1.2cqw;line-height:24.5cqw}
+.p2-social .sb.a{background-image:url(marques/p2-bande-vermillon.svg);color:#fff}
+.p2-social .sb.b{background-image:url(marques/p2-bande-orange.svg);color:var(--p2-prune);margin-left:12cqw}
+.p2-social .sb.c{background-image:url(marques/p2-bande-rose.svg);color:var(--p2-prune);margin-left:4cqw}
+.p2-social .meta{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;font:600 3.4cqw/1.25 var(--sans)}
+.p2-social .meta img{width:13cqw}
+
+/* ---------- PISTE 3 ---------- */
+#piste-3 .piste-num{color:var(--p3-6)}
+#piste-3 .piste-head h2{font-family:var(--wide);font-stretch:128%;font-weight:820;text-transform:lowercase;font-size:clamp(30px,4.6vw,56px)}
+.h3-nav{position:absolute;top:0;left:0;right:0;height:7.4cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3.2cqw}
+.h3-nav img{height:4.4cqw;width:auto}
+.h3-nav nav{display:flex;gap:2.4cqw;font:700 1.3cqw/1 var(--sans)}
+.h3-l{position:absolute;left:3.2cqw;top:9.5cqw;width:54cqw}
+.h3-l h4{font:820 7cqw/.9 var(--wide);font-stretch:128%;color:var(--p3-4);margin:0 0 2cqw;letter-spacing:-.01em}
+.h3-row{display:grid;grid-template-columns:4.4cqw 14cqw 1fr;align-items:center;gap:1cqw;padding:1.05cqw 0;border-top:1.5px solid var(--p3-4);font:500 1.35cqw/1.2 var(--sans)}
+.h3-row img{width:4cqw}
+.h3-row .d{font:800 2cqw/1 var(--wide);font-stretch:118%}
+.h3-row b{display:block;font-size:1.7cqw}
+.h3-row small{font-size:1.1cqw;color:var(--mute)}
+.h3-r{position:absolute;right:3.2cqw;top:9.5cqw;width:36cqw;background:var(--p3-2);color:var(--p3-4)}
+.h3-r .ph{height:20cqw;background-size:cover;background-position:center}
+.h3-r .in{padding:1.8cqw 2cqw 2.4cqw}
+.h3-r h5{font:820 4cqw/.92 var(--wide);font-stretch:125%;margin:.6cqw 0 .8cqw}
+.h3-r .meta{font:600 1.3cqw/1.35 var(--sans)}
+.h3-proj{position:absolute;left:3.2cqw;right:42cqw;bottom:5.2cqw;display:flex;flex-wrap:wrap;gap:.6cqw 1.6cqw;font:600 1.05cqw/1 var(--sans)}
+.h3-proj span{display:flex;align-items:center;gap:.5cqw}
+.h3-proj img{width:2.6cqw}
+.h3-foot{position:absolute;left:0;right:0;bottom:0;height:4cqw;border-top:1px solid #eee;display:flex;align-items:center;gap:1.4cqw;padding:0 3.2cqw;font:500 1.05cqw/1 var(--sans);color:var(--mute)}
+
+.p3-poster{background:#fff;color:var(--p3-4)}
+.p3-poster .grid9{position:absolute;left:4cqw;right:4cqw;top:5cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw 2cqw}
+.p3-poster .grid9 div{display:flex;flex-direction:column;gap:.6cqw}
+.p3-poster .grid9 img{width:100%;height:auto}
+.p3-poster .grid9 span{font:700 2.1cqw/1.15 var(--sans);min-height:5cqw}
+.p3-poster h4{position:absolute;left:5cqw;right:5cqw;top:98cqw;font:820 11.2cqw/.88 var(--wide);font-stretch:132%;letter-spacing:-.01em}
+.p3-poster .dt{position:absolute;left:5cqw;top:122cqw;font:800 4.4cqw/1 var(--wide);font-stretch:118%;color:var(--p3-1)}
+.p3-poster .bot{position:absolute;left:0;right:0;bottom:0;height:11cqw;background:var(--p3-4);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5cqw;font:600 1.9cqw/1.3 var(--sans)}
+.p3-poster .bot img{height:6.4cqw;width:auto}
+.p3-poster .vdb{font-size:1.9cqw;padding:1cqw 1.6cqw}
+
+.p3-social{background:var(--p3-3);color:#fff}
+.p3-social .mk{position:absolute;right:-6cqw;top:-6cqw;width:64cqw}
+.p3-social .ph{position:absolute;left:6cqw;top:8cqw;width:46cqw;height:46cqw;background-size:cover;background-position:center}
+.p3-social h4{position:absolute;left:6cqw;right:6cqw;top:60cqw;font:820 11cqw/.9 var(--wide);font-stretch:125%;color:var(--ink)}
+.p3-social .meta{position:absolute;left:6cqw;bottom:6cqw;font:600 3.6cqw/1.25 var(--sans);color:var(--ink)}
+
+/* recommandation */
+.reco{background:var(--p2-verm);color:#fff;padding:72px 0 64px}
+.reco .sec-title{font-size:clamp(44px,8vw,110px)}
+.reco p{max-width:760px;font-size:18px}
+.reco .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.reco .cols div{border-top:2px solid #fff;padding-top:12px;font-size:15px}
+.reco .cols b{display:block;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:24px;margin-bottom:6px}
+.confirm{padding:64px 0 80px}
+.confirm ol{max-width:820px;padding-left:22px;margin:0}
+.confirm li{margin-bottom:12px}
+.files{font-size:14px;color:var(--mute);margin-top:32px}
+.files code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
+
+@media (max-width:860px){
+  .refs,.typo,.reco .cols,.ladder{grid-template-columns:1fr}
+  .ladder a{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+  .span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}
+  .piste-head{grid-template-columns:1fr}
+  .legi-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><clipPath id="strate" clipPathUnits="objectBoundingBox"><path d="{{CLIP1}}"/></clipPath></defs>
+</svg>
+
+<div class="docnav"><div class="wrap">
+  <b>Transversale · mélange</b>
+  <a href="#recette">Recette</a><a href="#piste-1">Piste 1</a><a href="#piste-2">Piste 2</a><a href="#piste-3">Piste 3</a><a href="#reco">Recommandation</a><a href="#a-confirmer">À confirmer</a>
+</div></div>
+
+<header class="open"><div class="wrap">
+  <h1>Les strates,<br><span>en plus festif</span></h1>
+  <p>Trois pistes d’identité pour Transversale asbl. Chacune mélange la première proposition (Les Strates Vivantes : trois traits de pinceau empilés et un point) avec les trois sites que Nola a cités dans le questionnaire : MetX, la Maison de la Création et ReMuA.</p>
+  <p class="small">Aubuscule, 11 décembre 2026. Les dates et les textes d’événements dans les maquettes sont des exemples, sauf le stage du 21 au 23 décembre et le mini-festival de mai, cités par Nola.</p>
+  <div class="ladder">
+    <a href="#piste-1"><em>1 · la plus proche de la première proposition</em><strong>Strates, en plus gras</strong><img src="marques/p1-symbole-couleur.svg" alt=""></a>
+    <a href="#piste-2"><em>2 · le mélange à parts égales · recommandée</em><strong>Trans / vers / ale</strong><img src="marques/p2-logotype-couleur.svg" alt=""></a>
+    <a href="#piste-3"><em>3 · la plus libre</em><strong>Neuf touches</strong><img src="marques/p3-symbole-projets.svg" alt=""></a>
+  </div>
+</div></header>
+
+<section class="recette" id="recette"><div class="wrap">
+  <h2 class="sec-title">Ce qu’on prend, et où</h2>
+  <p class="sec-lead">Le questionnaire donne trois sites et un mot pour chacun. On a regardé ce qui produit ce mot sur chaque page, puis on l’a croisé avec ce qui tenait dans la première proposition.</p>
+  <div class="refs">
+    <article class="ref">
+      <figure class="duo"><img src="assets/refs/strates-origine.svg" alt="Symbole Les Strates Vivantes, première proposition"><img src="assets/refs/strates-origine-logotype.svg" alt="Logotype de la première proposition"></figure>
+      <div class="txt">
+        <h3>Première proposition · Les Strates Vivantes</h3>
+        <p class="why">Dossier transversale-brand, symbole 01 avec le logotype en Young Serif</p>
+        <p><b>Gardé :</b> trois traits de pinceau empilés ; le trait du milieu, qui monte et porte déjà le nom de « transversale » ; le point en haut à droite ; le rouge-orange ; le Young Serif pour la piste 1.</p>
+        <p><b>Laissé :</b> le brun terre comme couleur principale (le brief veut plus de couleur), le fond blanc partout, les boutons en forme de pinceau sur chaque lien.</p>
+      </div>
+    </article>
+    <article class="ref">
+      <figure><img src="assets/refs/metx.jpg" alt="Agenda du site MetX : grand mois en capitales et lignes d’événements"></figure>
+      <div class="txt">
+        <h3>MetX · « dynamique »</h3>
+        <p class="why">metx.be/fr</p>
+        <p><b>Pris :</b> l’agenda en lignes pleine largeur sous un mois en très grandes capitales ; des capitales étroites et grasses partout ; la couleur posée en aplats qui coupent la page en bandes.</p>
+        <p><b>Pas pris :</b> le bleu et le vert menthe, qui sont leur couleur et pas celle de Transversale.</p>
+      </div>
+    </article>
+    <article class="ref">
+      <figure><img src="assets/refs/mdlc.jpg" alt="Accueil de la Maison de la Création : grand bloc prune et liste Bientôt"></figure>
+      <div class="txt">
+        <h3>Maison de la Création · « volumes bien larges »</h3>
+        <p class="why">maisondelacreation.org</p>
+        <p><b>Pris :</b> un bloc de couleur qui occupe toute la largeur de l’écran dès l’arrivée ; la date en gros chiffres posée au-dessus du titre ; le prune très foncé, utilisé comme noir.</p>
+        <p>La MC a un lieu à Neder-over-Heembeek (MC NOH) et co-porte déjà L’Épicerie Musicale : les deux identités vont se croiser sur des affiches communes. On a donc gardé un rouge à nous plutôt que leur prune en couleur principale.</p>
+      </div>
+    </article>
+    <article class="ref">
+      <figure><img src="assets/refs/remua.jpg" alt="Accueil de ReMuA : logo, photo découpée et touches de pinceau colorées"></figure>
+      <div class="txt">
+        <h3>ReMuA · « coloré, festif », et le seul logo cité</h3>
+        <p class="why">remua.be</p>
+        <p><b>Pris :</b> des touches de pinceau de plusieurs couleurs posées côte à côte, comme sous leur nom ; quatre ou cinq couleurs vives en même temps ; des photos découpées dans une forme peinte et non dans un rectangle.</p>
+        <p><b>Pas pris :</b> leur forme de blob et leur lettrage. On voulait faire penser à ReMuA, pas le copier.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- =============================================================== PISTE 1 -->
+<section class="piste" id="piste-1"><div class="wrap">
+  <div class="piste-head">
+    <div class="piste-num">1</div>
+    <div>
+      <div class="pos">La plus proche de la première proposition</div>
+      <h2>Strates, en plus gras</h2>
+      <p>Le dessin de la première proposition, presque inchangé, mais plus gras et en quatre couleurs au lieu de deux. Le brun devient un prune, l’ocre descend sur la troisième strate et le point passe en sarcelle, la seule couleur froide, prise aux touches de ReMuA. Le logotype reste en Young Serif. Les capitales étroites de MetX et de la MC ne servent qu’aux petites étiquettes.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>La marque <span>symbole seul, logotype, noir et blanc, couleur</span></h3>
+    <div class="marks">
+      <div class="tile span4"><img src="marques/p1-symbole-couleur.svg" alt="Symbole piste 1 en couleur" style="width:170px"><span class="lab">Symbole, quatre couleurs</span></div>
+      <div class="tile span4"><img src="marques/p1-symbole-noir.svg" alt="Symbole piste 1 en noir" style="width:170px"><span class="lab">Symbole, noir</span></div>
+      <div class="tile span4" style="background:var(--wash)"><div style="display:flex;gap:20px;align-items:center"><img src="assets/refs/strates-origine.svg" alt="Avant" style="width:96px"><span style="font-size:22px;color:var(--mute)">→</span><img src="marques/p1-symbole-origine.svg" alt="Après" style="width:96px"></div><span class="lab">Avant / après, mêmes couleurs : les traits ont pris du poids</span></div>
+      <div class="tile span8"><img src="marques/p1-logotype-couleur.svg" alt="Logotype piste 1" style="width:min(560px,100%)"><span class="lab">Logotype, couleur</span></div>
+      <div class="tile span4"><img src="marques/p1-logotype-noir.svg" alt="Logotype piste 1 noir" style="width:100%"><span class="lab">Logotype, noir</span></div>
+      <div class="tile dark span6" style="background:var(--p1-terra)"><img src="marques/p1-logotype-blanc.svg" alt="Logotype piste 1 en blanc sur terracotta" style="width:min(420px,100%)"><span class="lab">Blanc sur terracotta</span></div>
+      <div class="tile photo span6" style="background-image:url(assets/photos/potlatch.jpg)"><img src="marques/p1-logotype-blanc.svg" alt="Logotype piste 1 sur photo" style="width:min(420px,100%)"><span class="lab">Sur photo (Potlatch Orchestra), voile de 38 %</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Lisibilité <span>de l’onglet du navigateur à l’affiche</span></h3>
+    <div class="legi">
+      <figure><img src="marques/p1-symbole-couleur.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+      <figure><img src="marques/p1-symbole-couleur.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+      <figure><img src="marques/p1-symbole-couleur.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+      <figure><img src="marques/p1-symbole-couleur.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+      <figure><img src="marques/p1-symbole-couleur.svg" width="96" height="96" alt=""><figcaption>96</figcaption></figure>
+      <figure><img src="marques/p1-logotype-couleur.svg" style="width:140px" alt=""><figcaption>logotype 140 px (signature)</figcaption></figure>
+      <figure><img src="marques/p1-logotype-couleur.svg" style="width:300px" alt=""><figcaption>300 px (en-tête du site)</figcaption></figure>
+    </div>
+    <div class="legi-row">
+      <div class="legi dark">
+        <figure><img src="marques/p1-symbole-blanc.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+        <figure><img src="marques/p1-symbole-blanc.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="marques/p1-symbole-noir.svg" width="32" height="32" alt="" style="background:#fff"><figcaption>noir 32</figcaption></figure>
+        <figure><img src="marques/p1-symbole-couleur.svg" width="48" height="48" alt="" style="background:#fff;padding:4px"><figcaption>sur fond blanc</figcaption></figure>
+      </div>
+      <div>
+        <div class="tabs"><div class="tab"><img src="marques/p1-symbole-couleur.svg" alt="">Agenda · Transversale</div><div class="tab off">Boîte de réception</div></div>
+        <p class="note">À 16 px, les trois strates restent trois traits distincts, mais l’ocre clair perd du contraste sur un onglet blanc. Pour le favicon, on prend la version noire ou la version d’origine (brun et terracotta).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Typographies <span>Young Serif + Archivo, toutes deux sur Google Fonts</span></h3>
+    <div class="typo">
+      <div class="spec"><div class="name">Young Serif · titres et logotype</div><div class="big" style="font-family:var(--serif);color:var(--p1-prune)">Balade contes et musique</div><p style="font-family:var(--serif);font-size:20px">De la place Peter Benoît à la ferme Nos Pilifs, par le Val du bois des Béguines.</p></div>
+      <div class="spec"><div class="name">Archivo · texte, agenda, étiquettes</div><p style="font-size:17px">Ateliers mensuels au Club des loisirs de la Maison des Pilifs, pour des adultes en situation de handicap. On y chante, on y tape des rythmes, on y joue ensemble.</p><p class="cond" style="font-size:28px;color:var(--p1-terra-txt)">Agenda · Fanfare · Jeune public</p><p class="small">Archivo existe en largeur 62 à 125 % : la même famille donne le texte courant et les étiquettes en capitales étroites.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Palette <span>contraste WCAG 2.1, texte blanc et texte encre (#1E0B12)</span></h3>
+    <div class="pal">
+      <div class="sw"><div class="chip" style="background:#4A1230;color:#fff">Aa</div><div class="meta"><b>Prune</b><code>#4A1230</code><br>blanc 14,8 <span class="ok">AAA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#D9481C;color:#fff">Aa</div><div class="meta"><b>Terracotta</b><code>#D9481C</code><br>blanc 4,3 <span class="mid">titres seulement</span><br>encre 4,4 <span class="mid">titres</span></div></div>
+      <div class="sw"><div class="chip" style="background:#B8300E;color:#fff">Aa</div><div class="meta"><b>Terracotta texte</b><code>#B8300E</code><br>blanc 6,1 <span class="ok">AA</span><br>liens, boutons</div></div>
+      <div class="sw"><div class="chip" style="background:#F29A1F;color:#1E0B12">Aa</div><div class="meta"><b>Ocre</b><code>#F29A1F</code><br>encre 8,5 <span class="ok">AAA</span><br>blanc 2,2 <span class="ko">non</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0B8F96;color:#1E0B12">Aa</div><div class="meta"><b>Sarcelle</b><code>#0B8F96</code><br>encre 4,8 <span class="ok">AA</span><br>blanc 3,9 <span class="mid">titres</span></div></div>
+      <div class="sw"><div class="chip" style="background:#fff;color:#4A1230">Aa</div><div class="meta"><b>Blanc</b><code>#FFFFFF</code><br>fond principal</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Maquettes <span>accueil, affiche, post, signature, avatar</span></h3>
+    <div class="mocks">
+      <div class="span12">
+        <div class="frame hero">
+          <div class="h1-nav"><img src="marques/p1-logotype-couleur.svg" alt="Transversale"><nav><span>Agenda</span><span>Projets</span><span>Actualités</span><span>À propos</span></nav></div>
+          <div class="h1-main">
+            <div class="l"><div class="kick" style="color:var(--p1-terra-txt)">À la une</div><h4>Mini-festival de mai</h4><div class="meta">Neder-over-Heembeek · mai 2027<br>Fanfare, contes, ateliers, scène ouverte</div><span class="btn">Voir le programme</span></div>
+            <svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true"><image href="assets/photos/pelouse-conte.jpg" x="0" y="0" width="100" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#strate)"/></svg>
+          </div>
+          <div class="h1-agenda">
+            <div class="mo">Prochaines dates <span>tout l’agenda →</span></div>
+            <div class="h1-row"><span class="d">21–23.12</span><span class="t">Stage d’hiver</span><span>Neder-over-Heembeek</span><span class="tag">Stage</span></div>
+            <div class="h1-row"><span class="d">18.01</span><span class="t">Potlatch Orchestra</span><span>Bruxelles</span><span class="tag">Fanfare</span></div>
+            <div class="h1-row"><span class="d">01.02</span><span class="t">Lutherie Récup’</span><span>Maison des Pilifs</span><span class="tag">Atelier</span></div>
+          </div>
+          <div class="h1-foot">Avec le soutien de <span class="vdb">logo Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Accueil, 1440 px. L’agenda arrive juste sous l’événement à la une, sans scroll. La photo est découpée dans une strate. Les dates sauf le stage sont des exemples.</p>
+      </div>
+      <div class="span5">
+        <div class="frame poster p1-poster">
+          <img class="sym" src="marques/p1-symbole-couleur.svg" alt="">
+          <div class="dates">mai<br>2027<small>dates à venir</small></div>
+          <h4>Mini-<br>festival</h4>
+          <svg class="ph" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><image href="assets/photos/balade.jpg" width="100" height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#strate)"/></svg>
+          <div class="prog"><b>Fanfare</b> Potlatch Orchestra · <b>Contes</b> Canti d’Acqua · <b>Atelier</b> Lutherie Récup’ · <b>Scène ouverte</b></div>
+          <div class="bot"><img src="marques/p1-logotype-couleur.svg" alt=""><span class="vdb">Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Affiche A3. Programme fictif.</p>
+      </div>
+      <div class="span7">
+        <div class="frame social p1-social">
+          <svg class="ph" viewBox="0 0 100 58" preserveAspectRatio="none" aria-hidden="true"><image href="assets/photos/lutherie.jpg" width="100" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#strate)"/></svg>
+          <h4>Stage d’hiver</h4>
+          <div class="meta">21 → 23 décembre<br>Neder-over-Heembeek</div>
+          <img class="sym" src="marques/p1-symbole-noir.svg" alt="">
+        </div>
+        <p class="mock-cap">Post Instagram, 1080 × 1080.</p>
+        <div class="sig" style="margin-top:20px">
+          <table><tr><td style="padding-right:14px"><img src="marques/p1-symbole-couleur.svg" width="52" height="52" alt="Transversale"></td>
+          <td><b style="font-size:15px">Nola</b><br><span style="color:#B8300E;font-weight:bold">Transversale asbl</span><br><span style="color:#555;font-size:13px">Kruipweg 7 · 1120 Neder-over-Heembeek<br>info@transversale.be · transversale.be</span></td></tr></table>
+        </div>
+        <p class="mock-cap">Signature mail : symbole en 52 px (fichier PNG 104 px pour les écrans rétina), le reste en texte.</p>
+        <div class="avatars" style="margin-top:20px">
+          <div class="av" style="width:150px;height:150px;background:#fff;border:1px solid var(--line)"><img src="marques/p1-symbole-couleur.svg" style="width:72%" alt=""></div>
+          <div class="av" style="width:72px;height:72px;background:var(--p1-terra)"><img src="marques/p1-symbole-blanc.svg" style="width:74%" alt=""></div>
+          <div class="av" style="width:40px;height:40px;background:#fff;border:1px solid var(--line)"><img src="marques/p1-symbole-couleur.svg" style="width:76%" alt=""></div>
+          <span class="small">Avatar rond, 150 / 72 / 40 px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- =============================================================== PISTE 2 -->
+<section class="piste" id="piste-2"><div class="wrap">
+  <div class="piste-head">
+    <div class="piste-num">2</div>
+    <div>
+      <div class="pos">Le mélange à parts égales · recommandée</div>
+      <h2>Trans / vers / ale</h2>
+      <p>Le nom est coupé en trois et chaque morceau est peint sur sa strate. Chaque bande a la longueur de son morceau, d’où la forme en escalier. La bande du milieu est décalée vers la droite : c’est toujours le trait transversal de la première proposition. Les capitales étroites et les grands aplats viennent de MetX et de la MC ; sur le site, les mêmes bandes deviennent les lignes de l’agenda. La coupe « vers / ale » évite de laisser « sale » seul sur une ligne.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>La marque <span>symbole seul, logotype empilé, logotype en ligne</span></h3>
+    <div class="marks">
+      <div class="tile span4"><img src="marques/p2-symbole-couleur.svg" alt="Symbole piste 2" style="width:170px"><span class="lab">Symbole : les trois bandes sans lettres</span></div>
+      <div class="tile span4"><img src="marques/p2-logotype-couleur.svg" alt="Logotype empilé piste 2" style="width:min(250px,100%)"><span class="lab">Logotype empilé, lettres évidées</span></div>
+      <div class="tile span4"><img src="marques/p2-logotype-noir.svg" alt="Logotype empilé noir" style="width:min(250px,100%)"><span class="lab">Noir</span></div>
+      <div class="tile span8"><img src="marques/p2-ligne-couleur.svg" alt="Logotype en ligne piste 2" style="width:min(620px,100%)"><span class="lab">En ligne, pour les en-têtes et les signatures</span></div>
+      <div class="tile span4"><img src="marques/p2-symbole-noir.svg" alt="Symbole noir" style="width:150px"><span class="lab">Symbole, noir</span></div>
+      <div class="tile dark span4" style="background:var(--p2-verm)"><img src="marques/p2-logotype-blanc.svg" alt="Logotype blanc sur vermillon" style="width:min(230px,100%)"><span class="lab">Blanc sur vermillon</span></div>
+      <div class="tile dark span4" style="background:var(--p2-prune)"><img src="marques/p2-logotype-plein.svg" alt="Logotype couleur sur prune" style="width:min(230px,100%)"><span class="lab">Couleur, lettres blanches, sur prune</span></div>
+      <div class="tile photo span4" style="background-image:url(assets/photos/balade.jpg)"><img src="marques/p2-logotype-blanc.svg" alt="Logotype sur photo" style="width:min(230px,100%)"><span class="lab">Sur photo (Balade contes)</span></div>
+    </div>
+    <p class="note">Les lettres sont évidées dans la peinture : sur une photo ou un fond de couleur, c’est le fond qui apparaît dans les lettres, et il n’y a pas de blanc parasite.</p>
+  </div>
+
+  <div class="block">
+    <h3>Lisibilité <span>de l’onglet du navigateur à l’affiche</span></h3>
+    <div class="legi">
+      <figure><img src="marques/p2-symbole-couleur.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+      <figure><img src="marques/p2-symbole-couleur.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+      <figure><img src="marques/p2-symbole-couleur.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+      <figure><img src="marques/p2-symbole-couleur.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+      <figure><img src="marques/p2-logotype-couleur.svg" style="height:60px;width:auto" alt=""><figcaption>empilé, 60 px de haut</figcaption></figure>
+      <figure><img src="marques/p2-logotype-couleur.svg" style="height:120px;width:auto" alt=""><figcaption>120 px</figcaption></figure>
+      <figure><img src="marques/p2-ligne-couleur.svg" style="width:160px" alt=""><figcaption>en ligne, 160 px</figcaption></figure>
+      <figure><img src="marques/p2-ligne-couleur.svg" style="width:320px" alt=""><figcaption>320 px</figcaption></figure>
+    </div>
+    <div class="legi-row">
+      <div class="legi dark">
+        <figure><img src="marques/p2-symbole-blanc.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+        <figure><img src="marques/p2-symbole-blanc.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="marques/p2-logotype-blanc.svg" style="height:60px;width:auto" alt=""><figcaption>empilé blanc, 60</figcaption></figure>
+      </div>
+      <div>
+        <div class="tabs"><div class="tab"><img src="marques/p2-symbole-couleur.svg" alt="">Agenda · Transversale</div><div class="tab off">Boîte de réception</div></div>
+        <p class="note">Le symbole est le plus lisible des trois en petit : trois barres pleines en trois couleurs franches. Le logotype empilé est fait pour 60 px de haut et plus ; en dessous, on passe au logotype en ligne.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Typographies <span>Archivo seule, en deux largeurs</span></h3>
+    <div class="typo">
+      <div class="spec"><div class="name">Archivo 62 % · noir 900 · titres, agenda, logotype</div><div class="big cond" style="color:var(--p2-verm)">Potlatch Orchestra</div><p class="cond" style="font-size:30px;color:var(--p2-prune);line-height:1">De Zanzibar à Kinshasa, en fanfare</p></div>
+      <div class="spec"><div class="name">Archivo 100 % · texte courant</div><p style="font-size:17px">Une fanfare de rue qui joue au milieu du public, avec des devinettes et des calembours sur chaque pays traversé.</p><p class="small">Une seule famille à charger au lieu des sept polices du site actuel. L’axe de largeur sert aussi pour les affiches : on serre le titre jusqu’à ce qu’il tienne.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Palette <span>contraste WCAG 2.1, texte blanc et texte prune (#3A0B24)</span></h3>
+    <div class="pal">
+      <div class="sw"><div class="chip" style="background:#E5310F;color:#fff">Aa</div><div class="meta"><b>Vermillon</b><code>#E5310F</code><br>blanc 4,4 <span class="mid">titres, gros texte</span><br>le rouge du logo d’origine</div></div>
+      <div class="sw"><div class="chip" style="background:#C42A0C;color:#fff">Aa</div><div class="meta"><b>Vermillon texte</b><code>#C42A0C</code><br>blanc 5,7 <span class="ok">AA</span><br>liens, petit texte</div></div>
+      <div class="sw"><div class="chip" style="background:#3A0B24;color:#fff">Aa</div><div class="meta"><b>Prune</b><code>#3A0B24</code><br>blanc 16,8 <span class="ok">AAA</span><br>tient lieu de noir</div></div>
+      <div class="sw"><div class="chip" style="background:#FF8A1F;color:#3A0B24">Aa</div><div class="meta"><b>Orange</b><code>#FF8A1F</code><br>prune 7,1 <span class="ok">AAA</span><br>blanc 2,4 <span class="ko">non</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F6C4D6;color:#3A0B24">Aa</div><div class="meta"><b>Rose</b><code>#F6C4D6</code><br>prune 11,0 <span class="ok">AAA</span><br>blanc 1,5 <span class="ko">non</span></div></div>
+      <div class="sw"><div class="chip" style="background:#fff;color:#E5310F">Aa</div><div class="meta"><b>Blanc</b><code>#FFFFFF</code><br>bandes d’agenda, pied de page</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Maquettes <span>accueil, affiche, post, signature, avatar</span></h3>
+    <div class="mocks">
+      <div class="span12">
+        <div class="frame hero h2">
+          <div class="h2-nav"><img src="marques/p2-ligne-blanc.svg" alt="Transversale"><nav><span>Agenda</span><i>//</i><span>Projets</span><i>//</i><span>Actualités</span><i>//</i><span>À propos</span></nav></div>
+          <div class="h2-top">
+            <div class="l"><div class="kick">À la une</div><h4>Mini-festival</h4><div class="meta">Mai 2027 · Neder-over-Heembeek</div></div>
+            <div class="ph" style="background-image:url(assets/photos/potlatch.jpg)"></div>
+          </div>
+          <div class="h2-ag">
+            <div class="mo"><span>À venir</span><span>Tout l’agenda →</span></div>
+            <div class="band prune"><span class="d">21—23.12</span><span>Stage d’hiver</span><span class="lieu">Neder-over-Heembeek</span><span class="go">→</span></div>
+            <div class="band orange"><span class="d">18.01</span><span>Potlatch Orchestra</span><span class="lieu">Bruxelles</span><span class="go">→</span></div>
+            <div class="band rose"><span class="d">01.02</span><span>Lutherie Récup’</span><span class="lieu">Maison des Pilifs</span><span class="go">→</span></div>
+          </div>
+          <div class="h2-foot">Avec le soutien de <span class="vdb">logo Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Accueil, 1440 px. Un seul bloc vermillon sur toute la largeur, comme à la MC ; l’agenda est fait de bandes peintes à la place des lignes de MetX. Chaque bande est décalée de quelques pixels, comme les strates du logo. Dates sauf le stage et lieux : exemples.</p>
+      </div>
+      <div class="span5">
+        <div class="frame poster p2-poster">
+          <img class="lock" src="marques/p2-logotype-blanc.svg" alt="">
+          <div class="yr">MAI<br>2027</div>
+          <h4>Mini-<br>festival</h4>
+          <div class="ph" style="background-image:url(assets/photos/pelouse-conte.jpg)"></div>
+          <div class="side">Fanfare<br><span>Contes</span><br>Ateliers<br><span>Scène ouverte</span></div>
+          <div class="bot"><span>Neder-over-Heembeek<br>transversale.be</span><span class="vdb">Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Affiche A3. Le logotype empilé est assez grand pour faire l’image de l’affiche.</p>
+      </div>
+      <div class="span7">
+        <div class="frame social p2-social">
+          <div class="st"><div class="sb a">Stage</div><br><div class="sb b">21—23</div><br><div class="sb c">déc.</div></div>
+          <div class="meta"><span>Stage d’hiver<br>Neder-over-Heembeek</span><img src="marques/p2-symbole-blanc.svg" alt=""></div>
+        </div>
+        <p class="mock-cap">Post Instagram, 1080 × 1080. Les trois bandes portent n’importe quels trois mots : c’est le gabarit réseaux sociaux.</p>
+        <div class="sig" style="margin-top:20px">
+          <table><tr><td style="padding-right:14px"><img src="marques/p2-logotype-couleur.svg" height="64" alt="Transversale"></td>
+          <td style="border-left:2px solid #E5310F;padding-left:14px"><b style="font-size:15px">Nola</b><br><span style="color:#C42A0C;font-weight:bold">Transversale asbl</span><br><span style="color:#555;font-size:13px">Kruipweg 7 · 1120 Neder-over-Heembeek<br>info@transversale.be · transversale.be</span></td></tr></table>
+        </div>
+        <p class="mock-cap">Signature mail : logotype empilé en 64 px de haut (PNG 128 px pour les écrans rétina).</p>
+        <div class="avatars" style="margin-top:20px">
+          <div class="av" style="width:150px;height:150px;background:var(--p2-verm)"><img src="marques/p2-logotype-blanc.svg" style="width:62%" alt=""></div>
+          <div class="av" style="width:72px;height:72px;background:#fff;border:1px solid var(--line)"><img src="marques/p2-symbole-couleur.svg" style="width:78%" alt=""></div>
+          <div class="av" style="width:40px;height:40px;background:var(--p2-prune)"><img src="marques/p2-symbole-couleur.svg" style="width:80%" alt=""></div>
+          <span class="small">150 px : logotype empilé · 72 et 40 px : symbole</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- =============================================================== PISTE 3 -->
+<section class="piste" id="piste-3"><div class="wrap">
+  <div class="piste-head">
+    <div class="piste-num">3</div>
+    <div>
+      <div class="pos">La plus libre</div>
+      <h2>neuf touches</h2>
+      <p>Les trois strates sont cassées en neuf touches de pinceau, une par projet. La forme ne bouge pas : trois rangées, celle du milieu qui monte, le point en haut à droite. Les couleurs, elles, changent. La version maison est rouge et orange. Sur une affiche de Canti d’Acqua, la rangée du milieu (la transversale) devient sarcelle ; pour Caliban et la Macrale, elle devient prune. C’est la piste la plus proche de l’esprit ReMuA, et celle qui montre le mieux la diversité des activités, qui est la deuxième chose que Nola veut qu’on retienne. Le logotype est en Anybody très large, en minuscules.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>La marque <span>symbole seul, logotype, versions par projet</span></h3>
+    <div class="marks">
+      <div class="tile span4"><img src="marques/p3-symbole-maison.svg" alt="Symbole maison piste 3" style="width:170px"><span class="lab">Symbole maison, rouge et orange</span></div>
+      <div class="tile span4"><img src="marques/p3-symbole-projets.svg" alt="Symbole neuf projets" style="width:170px"><span class="lab">Les neuf projets, une couleur chacun</span></div>
+      <div class="tile span4"><img src="marques/p3-symbole-noir.svg" alt="Symbole noir" style="width:170px"><span class="lab">Noir</span></div>
+      <div class="tile span8"><img src="marques/p3-logotype-maison.svg" alt="Logotype piste 3" style="width:min(640px,100%)"><span class="lab">Logotype maison</span></div>
+      <div class="tile dark span4" style="background:var(--p3-4)"><img src="marques/p3-logotype-blanc.svg" alt="Logotype blanc" style="width:100%"><span class="lab">Blanc sur prune</span></div>
+      <div class="tile span12" style="justify-content:space-between;gap:12px;flex-wrap:wrap;padding:28px 28px 40px">
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-1.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Potlatch</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-2.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">L’Épicerie Musicale</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-3.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Canti d’Acqua</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-4.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Caliban et la Macrale</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-5.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Un Dimanche au Soleil</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-6.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Voix et Rythmes</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-7.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Lutherie Récup’</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-8.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">Balade contes</figcaption></figure>
+        <figure style="margin:0;text-align:center;width:96px"><img src="marques/p3-projet-9.svg" alt="" style="width:80px;margin:0 auto"><figcaption class="small">IMANA</figcaption></figure>
+        <span class="lab">Un symbole par projet : la rangée du milieu prend la couleur du projet</span>
+      </div>
+      <div class="tile photo span12" style="background-image:url(assets/photos/canti.jpg);min-height:200px"><img src="marques/p3-logotype-blanc.svg" alt="Logotype sur photo" style="width:min(520px,100%)"><span class="lab">Sur image (gravure de Canti d’Acqua)</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Lisibilité <span>de l’onglet du navigateur à l’affiche</span></h3>
+    <div class="legi">
+      <figure><img src="marques/p3-symbole-maison.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+      <figure><img src="marques/p3-symbole-maison.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+      <figure><img src="marques/p3-symbole-maison.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+      <figure><img src="marques/p3-symbole-projets.svg" width="32" height="32" alt=""><figcaption>neuf couleurs, 32</figcaption></figure>
+      <figure><img src="marques/p3-symbole-maison.svg" width="96" height="96" alt=""><figcaption>96</figcaption></figure>
+      <figure><img src="marques/p3-logotype-maison.svg" style="width:160px" alt=""><figcaption>logotype 160 px</figcaption></figure>
+      <figure><img src="marques/p3-logotype-maison.svg" style="width:340px" alt=""><figcaption>340 px</figcaption></figure>
+    </div>
+    <div class="legi-row">
+      <div class="legi dark">
+        <figure><img src="marques/p3-symbole-blanc.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+        <figure><img src="marques/p3-symbole-blanc.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="marques/p3-symbole-maison.svg" width="48" height="48" alt=""><figcaption>maison sur prune</figcaption></figure>
+      </div>
+      <div>
+        <div class="tabs"><div class="tab"><img src="marques/p3-symbole-maison.svg" alt="">Agenda · Transversale</div><div class="tab off">Boîte de réception</div></div>
+        <p class="note">À 16 px, les neuf touches deviennent une petite grille de points : on reconnaît la tache de couleur, pas la forme. C’est le point faible de cette piste. Pour le favicon, il faut un dessin à part, réduit aux trois touches du milieu.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Typographies <span>Anybody + Archivo</span></h3>
+    <div class="typo">
+      <div class="spec"><div class="name">Anybody 128 % · 820 · titres et logotype</div><div class="big" style="font-family:var(--wide);font-stretch:128%;font-weight:820;color:var(--p3-4)">l’épicerie musicale</div><p style="font-family:var(--wide);font-stretch:118%;font-weight:700;font-size:20px">Du pop-rock avec les travailleurs de l’Épicerie des Pilifs</p></div>
+      <div class="spec"><div class="name">Archivo · texte courant</div><p style="font-size:17px">Lancé fin 2023 avec la Maison de la Création et la Maison des Pilifs. Répétitions chaque semaine au Club de loisirs, concert en fin de cycle à Neder-over-Heembeek.</p><p class="small">Anybody s’élargit de 50 à 150 % : sur une affiche, on peut étirer le titre pour remplir la largeur au lieu de changer la taille.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Palette <span>neuf couleurs de projet ; rouge et orange restent la maison</span></h3>
+    <div class="pal">
+      <div class="sw"><div class="chip" style="background:#E5310F;color:#fff">Aa</div><div class="meta"><b>Potlatch · maison</b><code>#E5310F</code><br>blanc 4,4 <span class="mid">titres</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FF8A1F;color:#1E0B12">Aa</div><div class="meta"><b>Épicerie · maison</b><code>#FF8A1F</code><br>encre 8,0 <span class="ok">AAA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0B8F96;color:#1E0B12">Aa</div><div class="meta"><b>Canti d’Acqua</b><code>#0B8F96</code><br>encre 4,8 <span class="ok">AA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#3A0B24;color:#fff">Aa</div><div class="meta"><b>Caliban · encre</b><code>#3A0B24</code><br>blanc 16,8 <span class="ok">AAA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FFC21A;color:#1E0B12">Aa</div><div class="meta"><b>Dimanche au Soleil</b><code>#FFC21A</code><br>encre 11,7 <span class="ok">AAA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#C8175D;color:#fff">Aa</div><div class="meta"><b>Voix et Rythmes</b><code>#C8175D</code><br>blanc 5,6 <span class="ok">AA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#9A5428;color:#fff">Aa</div><div class="meta"><b>Lutherie Récup’</b><code>#9A5428</code><br>blanc 5,7 <span class="ok">AA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#3C7A35;color:#fff">Aa</div><div class="meta"><b>Balade contes</b><code>#3C7A35</code><br>blanc 5,2 <span class="ok">AA</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2741A6;color:#fff">Aa</div><div class="meta"><b>IMANA</b><code>#2741A6</code><br>blanc 8,8 <span class="ok">AAA</span></div></div>
+    </div>
+    <p class="note">Les couleurs suivent le sujet des projets quand il y en a un (l’eau pour Canti d’Acqua, le soleil, le carton de récup, le bois des Béguines) et sont à revoir avec chaque équipe.</p>
+  </div>
+
+  <div class="block">
+    <h3>Maquettes <span>accueil, affiche, post, signature, avatar</span></h3>
+    <div class="mocks">
+      <div class="span12">
+        <div class="frame hero">
+          <div class="h3-nav"><img src="marques/p3-logotype-maison.svg" alt="Transversale"><nav><span>agenda</span><span>projets</span><span>actualités</span><span>à propos</span></nav></div>
+          <div class="h3-l">
+            <h4>à venir</h4>
+            <div class="h3-row"><img src="marques/p3-touche-1.svg" alt=""><span class="d">21–23.12</span><span><b>Stage d’hiver</b><small>Neder-over-Heembeek</small></span></div>
+            <div class="h3-row"><img src="marques/p3-touche-1.svg" alt=""><span class="d">18.01</span><span><b>Potlatch Orchestra</b><small>Fanfare · Bruxelles</small></span></div>
+            <div class="h3-row"><img src="marques/p3-touche-7.svg" alt=""><span class="d">01.02</span><span><b>Lutherie Récup’</b><small>Atelier · Maison des Pilifs</small></span></div>
+            <div class="h3-row"><img src="marques/p3-touche-3.svg" alt=""><span class="d">14.02</span><span><b>Canti d’Acqua</b><small>Jeune public 5–10 ans</small></span></div>
+          </div>
+          <div class="h3-r"><div class="ph" style="background-image:url(assets/photos/balade.jpg)"></div><div class="in"><div class="kick">à la une</div><h5>mini-festival de mai</h5><div class="meta">Neder-over-Heembeek · mai 2027<br>Les neuf projets sur une journée</div></div></div>
+          <div class="h3-proj">
+            <span><img src="marques/p3-touche-1.svg" alt="">Potlatch</span><span><img src="marques/p3-touche-2.svg" alt="">Épicerie</span><span><img src="marques/p3-touche-3.svg" alt="">Canti</span><span><img src="marques/p3-touche-4.svg" alt="">Caliban</span><span><img src="marques/p3-touche-5.svg" alt="">Dimanche</span><span><img src="marques/p3-touche-6.svg" alt="">Voix</span><span><img src="marques/p3-touche-7.svg" alt="">Lutherie</span><span><img src="marques/p3-touche-8.svg" alt="">Balade</span><span><img src="marques/p3-touche-9.svg" alt="">IMANA</span>
+          </div>
+          <div class="h3-foot">Avec le soutien de <span class="vdb">logo Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Accueil, 1440 px. Chaque date porte la touche de son projet ; la légende des neuf touches sert de menu des projets. Dates sauf le stage : exemples.</p>
+      </div>
+      <div class="span5">
+        <div class="frame poster p3-poster">
+          <div class="grid9">
+            <div><img src="marques/p3-touche-1.svg" alt=""><span>Potlatch Orchestra</span></div>
+            <div><img src="marques/p3-touche-2.svg" alt=""><span>L’Épicerie Musicale</span></div>
+            <div><img src="marques/p3-touche-3.svg" alt=""><span>Canti d’Acqua</span></div>
+            <div><img src="marques/p3-touche-4.svg" alt=""><span>Caliban et la Macrale</span></div>
+            <div><img src="marques/p3-touche-5.svg" alt=""><span>Un Dimanche au Soleil</span></div>
+            <div><img src="marques/p3-touche-6.svg" alt=""><span>Voix et Rythmes</span></div>
+            <div><img src="marques/p3-touche-7.svg" alt=""><span>Lutherie Récup’</span></div>
+            <div><img src="marques/p3-touche-8.svg" alt=""><span>Balade contes</span></div>
+            <div><img src="marques/p3-touche-9.svg" alt=""><span>IMANA</span></div>
+          </div>
+          <h4>mini-<br>festival</h4>
+          <div class="dt">mai 2027</div>
+          <div class="bot"><img src="marques/p3-logotype-blanc.svg" alt=""><span class="vdb">Ville de Bruxelles</span></div>
+        </div>
+        <p class="mock-cap">Affiche A3 : le symbole déplié en programme. Programme fictif.</p>
+      </div>
+      <div class="span7">
+        <div class="frame social p3-social">
+          <img class="mk" src="marques/p3-symbole-blanc.svg" alt="">
+          <div class="ph" style="background-image:url(assets/photos/canti.jpg)"></div>
+          <h4>canti d’acqua</h4>
+          <div class="meta">Musique, chant et contes au fil de l’eau<br>Jeune public, 5 à 10 ans</div>
+        </div>
+        <p class="mock-cap">Post Instagram, 1080 × 1080, aux couleurs d’un projet.</p>
+        <div class="sig" style="margin-top:20px">
+          <table><tr><td style="padding-right:14px"><img src="marques/p3-symbole-maison.svg" width="52" height="52" alt="Transversale"></td>
+          <td><b style="font-size:15px">Nola</b><br><span style="color:#3A0B24;font-weight:bold">Transversale asbl</span><br><span style="color:#555;font-size:13px">Kruipweg 7 · 1120 Neder-over-Heembeek<br>info@transversale.be · transversale.be</span></td></tr></table>
+        </div>
+        <p class="mock-cap">Signature mail : symbole maison en 52 px.</p>
+        <div class="avatars" style="margin-top:20px">
+          <div class="av" style="width:150px;height:150px;background:#fff;border:1px solid var(--line)"><img src="marques/p3-symbole-maison.svg" style="width:70%" alt=""></div>
+          <div class="av" style="width:72px;height:72px;background:var(--p3-4)"><img src="marques/p3-symbole-maison.svg" style="width:72%" alt=""></div>
+          <div class="av" style="width:40px;height:40px;background:#fff;border:1px solid var(--line)"><img src="marques/p3-symbole-maison.svg" style="width:78%" alt=""></div>
+          <span class="small">Avatar rond, 150 / 72 / 40 px</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="reco" id="reco"><div class="wrap">
+  <h2 class="sec-title">On recommande la piste&nbsp;2</h2>
+  <p>Elle garde le plus de la première proposition (les trois strates, celle du milieu décalée, le point) tout en prenant à MetX et à la MC ce qui les rend « dynamiques » et « larges » : les capitales étroites, les grands aplats, l’agenda en lignes. Et le logo devient lui-même le système du site : les bandes du logo sont les bandes de l’agenda, puis les trois lignes des posts.</p>
+  <div class="cols">
+    <div><b>En petit</b>Trois barres pleines : c’est le symbole le plus net à 16 px, et il tient en une couleur sur une photo.</div>
+    <div><b>En grand</b>Le logotype empilé est assez fort pour faire l’image d’une affiche. Pas besoin de photo quand on n’en a pas.</div>
+    <div><b>Au quotidien</b>Une seule famille de police, Archivo, et un gabarit de post à trois mots que Nola peut remplir seule.</div>
+  </div>
+  <p style="margin-top:32px;font-size:16px">La piste 1 reste la plus sûre si l’équipe tient au Young Serif et à un ton plus doux. La piste 3 est la plus festive, mais son symbole se lit mal en favicon et elle oblige à fixer neuf couleurs avec neuf équipes.</p>
+</div></section>
+
+<section class="confirm" id="a-confirmer"><div class="wrap">
+  <h2 class="sec-title">À confirmer</h2>
+  <ol>
+    <li>Le fichier officiel du logo de la Ville de Bruxelles et ses règles d’usage (zone de protection, version monochrome). Dans les maquettes, c’est une boîte en pointillés.</li>
+    <li>Les dates et le lieu exacts du mini-festival de mai, et le titre exact du stage du 21 au 23 décembre (quel atelier, pour quel âge).</li>
+    <li>La coupe du mot pour la piste 2 : « trans / vers / ale » se lit d’un coup quand les bandes sont empilées, mais il faut le faire tester par deux ou trois personnes qui ne connaissent pas l’asbl.</li>
+    <li>Le droit d’utiliser les photos des projets (prises du site actuel) sur des affiches et des publicités.</li>
+    <li>Pour la piste 3 seulement : les neuf couleurs de projet, à valider avec chaque équipe.</li>
+    <li>Le mot « asbl » : il est retiré des logotypes, comme le permet le questionnaire. On le remet en petit dans la signature et le pied de page.</li>
+  </ol>
+  <p class="files">Fichiers : les SVG sont dans <code>marques/</code>, avec les textes vectorisés : ils s’ouvrent sans les polices. Le générateur est <code>tools/gen_marks.py</code>. Les polices viennent de Google Fonts (licence OFL).</p>
+</div></section>
+</body>
+</html>

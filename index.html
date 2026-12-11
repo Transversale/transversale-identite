@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transversale · trois pistes</title>
+<link rel="icon" href="logos/le-trait/mark-color.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,400&family=Archivo:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;900&family=Shrikhand&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#FFFFFF; --ink:#161616; --muted:#5b5b5b; --line:#d9d9d9;
+  /* Le Trait */
+  --t-verm:#D42A1C; --t-orange:#FF8A1F; --t-brique:#7E1D12; --t-suie:#1A0F0C;
+  /* Le Gaffer */
+  --g-noir:#141414; --g-rouge:#E8361F; --g-orange:#FF8A00; --g-bord:#B0182F; --g-gris:#8C8C8C;
+  /* La Place libre */
+  --p-vert:#123622; --p-verm:#E8361F; --p-orange:#FF9A1F; --p-rose:#FF6F91; --p-jaune:#F2C200; --p-grenat:#B01E2F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* chrome de la présentation : volontairement neutre */
+.top{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+.top p{max-width:720px;margin:0 0 12px;color:#333}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.jump a{display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--line);padding:10px 16px 10px 10px;border-radius:6px}
+.jump a img{width:40px;height:40px}
+.jump a b{display:block}
+.jump a span{font-size:13px;color:var(--muted)}
+.piste{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.piste-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+@media (max-width:860px){.piste-head{grid-template-columns:1fr}}
+.piste-head .num{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.piste-head h2{font-size:clamp(40px,7vw,84px);line-height:.95;margin:6px 0 0;letter-spacing:-.02em}
+.piste-head p{margin:0 0 10px;max-width:560px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:48px 0 16px;color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted);max-width:640px}
+
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.marks.lock{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.marks,.marks.lock{grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tile .art{aspect-ratio:1/1;display:grid;place-items:center;padding:12%}
+.marks.lock .tile .art{aspect-ratio:auto;height:200px;padding:28px}
+.marks.lock .tile .art img{max-height:100%;width:auto}
+.tile .cap{font-size:12px;padding:8px 12px;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.tile .cap a{color:var(--muted)}
+
+.scale{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;padding:24px}
+.scale figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scale figcaption{font-size:11px;color:var(--muted)}
+.scale .px16 img{width:16px;height:16px}.scale .px20 img{width:20px;height:20px}.scale .px24 img{width:24px;height:24px}
+.scale .px32 img{width:32px;height:32px}.scale .px48 img{width:48px;height:48px}.scale .px96 img{width:96px;height:96px}.scale .px192 img{width:192px;height:192px}
+.tab{display:flex;align-items:center;gap:8px;background:#ececec;border-radius:8px 8px 0 0;padding:8px 14px;font-size:12px;width:220px}
+.tab img{width:16px;height:16px}
+.tab.dark{background:#2b2b2b;color:#eee}
+.affiche-scale{margin-top:12px;border:1px solid var(--line);border-radius:4px;height:300px;overflow:hidden;position:relative}
+.affiche-scale img{position:absolute;width:820px;height:820px;max-width:none}
+
+.typo{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;border:1px solid var(--line);border-radius:4px;padding:32px}
+@media (max-width:860px){.typo{grid-template-columns:1fr;padding:20px}}
+.typo .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.typo .big{font-size:clamp(36px,5vw,64px);line-height:1;margin:0 0 20px}
+.typo ul{margin:0;padding:0;list-style:none}
+
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:12px}
+.sw .chip{height:92px;display:flex;align-items:flex-end;padding:10px;font-weight:700}
+.sw .info{padding:8px 10px}
+.sw .info b{display:block;font-size:13px}
+.contrast{margin-top:16px;width:100%;border-collapse:collapse;font-size:13px}
+.contrast td,.contrast th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.contrast .smp{display:inline-block;padding:4px 10px;border-radius:3px;font-weight:700;min-width:150px}
+.ok{color:#11632f;font-weight:700}.ko{color:#a0141b;font-weight:700}
+.tablewrap{overflow-x:auto}
+
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.mock-cap{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* navigateur */
+.browser{border:1px solid #cfcfcf;border-radius:8px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.browser .bar{background:#ececec;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#555}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfcfcf;display:inline-block}
+.browser .bar .url{margin-left:12px;background:#fff;border-radius:4px;padding:3px 10px;flex:1;max-width:360px;display:flex;align-items:center;gap:6px}
+.browser .bar .url img{width:14px;height:14px}
+
+/* affiches, posts, avatars, signatures */
+.poster{width:100%;max-width:380px;aspect-ratio:297/420;position:relative;overflow:hidden}
+.post{width:100%;max-width:380px;aspect-ratio:1/1;position:relative;overflow:hidden}
+.avatars{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.avatar{border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.avatar.big{width:160px;height:160px}.avatar.small{width:40px;height:40px}
+.mail{border:1px solid #d4d4d4;border-radius:6px;background:#fff;padding:20px 22px;font-size:14px;max-width:520px;color:#222}
+.mail .body{color:#444;margin-bottom:18px}
+.photo{background-size:cover;background-position:center}
+
+/* ---------------- Piste 1 : Le Trait ---------------- */
+.t-title{font-family:"Shrikhand",serif;font-weight:400}
+.t-text{font-family:"Alegreya Sans",sans-serif}
+.t-site header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#fff;gap:16px;flex-wrap:wrap}
+.t-site header img{height:46px;width:auto}
+.t-site nav{display:flex;gap:22px;font:800 15px/1 "Alegreya Sans",sans-serif;color:var(--t-suie);flex-wrap:wrap}
+.t-hero{background:var(--t-verm);color:#fff;position:relative;display:grid;grid-template-columns:1.1fr 1fr;min-height:420px;overflow:hidden}
+@media (max-width:760px){.t-hero{grid-template-columns:1fr}}
+.t-hero .txt{padding:44px 28px 64px;position:relative;z-index:2}
+.t-hero .kick{font:800 14px/1.2 "Alegreya Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--t-suie);background:var(--t-orange);display:inline-block;padding:6px 10px}
+.t-hero h1{font-family:"Shrikhand",serif;font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:.98;margin:18px 0 18px}
+.t-hero p{font:400 19px/1.4 "Alegreya Sans",sans-serif;max-width:420px;margin:0 0 24px}
+.t-hero .btn{display:inline-block;background:var(--t-suie);color:#fff;font:800 16px/1 "Alegreya Sans",sans-serif;padding:14px 20px;text-decoration:none}
+.t-hero .ph{min-height:280px}
+.t-hero .sweep{position:absolute;left:-4%;right:-4%;bottom:-18px;z-index:3;pointer-events:none}
+.t-hero .sweep img{width:100%;height:auto;transform:rotate(-4deg)}
+.t-strip{background:#fff;padding:18px 28px;font:400 16px/1.5 "Alegreya Sans",sans-serif;color:var(--t-suie);display:flex;flex-wrap:wrap;gap:6px 18px}
+.t-strip b{color:var(--t-verm);font-weight:800}
+
+/* ---------------- Piste 2 : Le Gaffer ---------------- */
+.g-title{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase}
+.g-text{font-family:"Archivo",sans-serif}
+.g-site{background:var(--g-noir);color:#fff}
+.g-site header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;gap:16px;flex-wrap:wrap;border-bottom:1px solid #2c2c2c}
+.g-site header img{height:40px;width:auto}
+.g-site nav{display:flex;gap:22px;font:600 14px/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;flex-wrap:wrap}
+.g-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:40px 28px 48px;align-items:center}
+@media (max-width:760px){.g-hero{grid-template-columns:1fr}}
+.g-hero h1{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(56px,8vw,112px);line-height:.86;margin:0 0 22px;text-transform:uppercase}
+.tape{display:inline-block;line-height:1;padding:.1em .3em .06em;background:url(logos/le-gaffer/bande-orange.svg) center/100% 100% no-repeat;color:var(--g-noir)}
+.tape.rouge{background-image:url(logos/le-gaffer/bande-rouge.svg);color:#fff}
+.tape.blanc{background-image:url(logos/le-gaffer/bande-blanche.svg);color:var(--g-noir)}
+.g-hero p{font:400 17px/1.5 "Archivo",sans-serif;color:#ddd;max-width:440px;margin:0 0 20px}
+.g-hero .btn{display:inline-block;background:var(--g-orange);color:var(--g-noir);font:800 15px/1 "Archivo",sans-serif;text-transform:uppercase;padding:14px 18px;text-decoration:none}
+.g-photo{position:relative;padding:14px}
+.g-photo .ph{aspect-ratio:4/3}
+.g-photo .t1,.g-photo .t2{position:absolute;width:120px;height:30px;background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat;opacity:.92}
+.g-photo .t1{top:0;left:-14px;transform:rotate(-14deg)}
+.g-photo .t2{bottom:2px;right:-16px;transform:rotate(-8deg)}
+.g-list{border-top:1px solid #2c2c2c;padding:18px 28px;display:flex;flex-wrap:wrap;gap:10px 10px;font:800 13px/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.g-list span{border:1.5px solid #555;padding:8px 10px}
+
+/* ---------------- Piste 3 : La Place libre ---------------- */
+.p-title{font-family:"Young Serif",serif;font-weight:400}
+.p-text{font-family:"Atkinson Hyperlegible",sans-serif}
+.p-site{background:var(--p-vert);color:#fff}
+.p-site header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;gap:16px;flex-wrap:wrap;background:#fff;color:var(--p-vert)}
+.p-site header img{height:46px;width:auto}
+.p-site nav{display:flex;gap:22px;font:700 15px/1 "Atkinson Hyperlegible",sans-serif;flex-wrap:wrap}
+.p-hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:44px 28px 52px;align-items:center}
+@media (max-width:760px){.p-hero{grid-template-columns:1fr}}
+.p-hero h1{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1.02;margin:0 0 18px}
+.p-hero h1 em{font-style:normal;color:var(--p-orange)}
+.p-hero p{font:400 18px/1.5 "Atkinson Hyperlegible",sans-serif;max-width:440px;margin:0 0 22px;color:#f1f1f1}
+.p-hero .btn{display:inline-block;background:var(--p-jaune);color:var(--p-vert);font:700 16px/1 "Atkinson Hyperlegible",sans-serif;padding:14px 20px;border-radius:999px;text-decoration:none}
+.ringphoto{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center}
+.ringphoto .ph{position:absolute;inset:23%;border-radius:50%}
+.ringphoto img.ring{position:absolute;inset:0;width:100%;height:100%}
+.p-agenda{background:#fff;color:var(--p-vert);padding:18px 28px;display:flex;flex-wrap:wrap;gap:8px 10px;font:700 14px/1 "Atkinson Hyperlegible",sans-serif}
+.p-agenda span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;background:#f1efe9}
+.p-agenda span i{width:14px;height:14px;border-radius:50%;display:inline-block}
+
+.reco{padding:64px 0 80px}
+.reco h2{font-size:clamp(28px,4vw,40px);margin:0 0 16px}
+.reco p{max-width:760px}
+footer{padding:24px 0 48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section class="top">
+  <div class="wrap">
+    <h1>Transversale, trois pistes d'identité</h1>
+    <p>Version 1, décembre 2026. Trois marks de nature différente : un lettrage peint, une matière de scène, une forme. Chacun garde le nom et les rouges-orangés, et chacun est montré en noir et blanc, en couleur, du favicon à l'affiche, puis sur le site, une affiche, un post, une signature et un avatar.</p>
+    <p class="note">Les photos sont celles de Transversale (transversale.be). Le mini-festival de mai 2027 sert d'exemple : son nom, ses dates et son lieu restent à confirmer, ils ne sont pas inventés ici.</p>
+    <nav class="jump" aria-label="Pistes">
+      <a href="#trait"><img src="logos/le-trait/mark-color.svg" alt=""><div><b>1. Le Trait</b><span>lettrage au pinceau</span></div></a>
+      <a href="#gaffer"><img src="logos/le-gaffer/mark-color.svg" alt=""><div><b>2. Le Gaffer</b><span>bandes de scène</span></div></a>
+      <a href="#place"><img src="logos/la-place-libre/mark-color.svg" alt=""><div><b>3. La Place libre</b><span>cercle de pastilles</span></div></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================================ PISTE 1 -->
+<section class="piste" id="trait">
+  <div class="wrap">
+    <div class="piste-head">
+      <div><div class="num">Piste 1</div><h2 class="t-title" style="color:var(--t-verm)">Le Trait</h2></div>
+      <div>
+        <p>Le nom écrit au pinceau, en minuscules. La barre du premier t part en biais et passe au-dessus de tout le mot : c'est elle, la transversale. Seule, elle devient un trait qui traverse les pages, les affiches et les photos.</p>
+        <p class="note">C'est la piste la plus proche de ce que Nola a décrit (lettrage peint, ton chaud). Les lettres ci-dessous sont une maquette dessinée par script ; la version finale serait peinte par un membre du collectif puis vectorisée.</p>
+      </div>
+    </div>
+
+    <h3>Mark</h3>
+    <div class="marks">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-trait/mark-bw.svg" alt="Mark Le Trait en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/le-trait/mark-bw.svg">mark-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-trait/mark-color.svg" alt="Mark Le Trait en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/le-trait/mark-color.svg">mark-color.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:var(--t-verm)"><img src="logos/le-trait/mark-white.svg" alt="Mark Le Trait en blanc sur vermillon"></div><div class="cap"><span>Blanc sur vermillon</span><a href="logos/le-trait/mark-white.svg">mark-white.svg</a></div></div>
+    </div>
+    <h3>Lockup</h3>
+    <div class="marks lock">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-trait/lockup-bw.svg" alt="Lockup Le Trait en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/le-trait/lockup-bw.svg">lockup-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-trait/lockup-color.svg" alt="Lockup Le Trait en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/le-trait/lockup-color.svg">lockup-color.svg</a></div></div>
+    </div>
+
+    <h3>Du favicon à l'affiche</h3>
+    <div class="scale">
+      <div><div class="tab"><img src="logos/le-trait/mark-color.svg" alt="">Transversale</div><div class="tab dark" style="margin-top:6px"><img src="logos/le-trait/mark-white.svg" alt="">Transversale</div></div>
+      <figure class="px16"><img src="logos/le-trait/mark-bw.svg" alt=""><figcaption>16</figcaption></figure>
+      <figure class="px20"><img src="logos/le-trait/mark-color.svg" alt=""><figcaption>20</figcaption></figure>
+      <figure class="px24"><img src="logos/le-trait/mark-color.svg" alt=""><figcaption>24</figcaption></figure>
+      <figure class="px32"><img src="logos/le-trait/mark-color.svg" alt=""><figcaption>32</figcaption></figure>
+      <figure class="px48"><img src="logos/le-trait/mark-bw.svg" alt=""><figcaption>48</figcaption></figure>
+      <figure class="px96"><img src="logos/le-trait/mark-color.svg" alt=""><figcaption>96</figcaption></figure>
+      <figure class="px192"><img src="logos/le-trait/mark-color.svg" alt=""><figcaption>192</figcaption></figure>
+    </div>
+    <div class="affiche-scale" style="background:var(--t-verm)"><img src="logos/le-trait/mark-white.svg" alt="" style="left:-80px;top:-200px"></div>
+    <p class="mock-cap">Taille affiche : le mark recadré sur un format A2, la trace du pinceau devient visible.</p>
+
+    <h3>Typographie</h3>
+    <div class="typo">
+      <div>
+        <div class="meta">Titres : Shrikhand (Google Fonts, OFL)</div>
+        <p class="big t-title" style="color:var(--t-verm)">Créer, transmettre, accompagner</p>
+        <div class="meta">Texte : Alegreya Sans (Google Fonts, OFL)</div>
+        <p class="t-text" style="font-size:20px;line-height:1.45;margin:0">Parce que la culture est un formidable vecteur de rencontre, Transversale imagine des projets ouverts à toutes et tous, au croisement de la création artistique, de la participation citoyenne et de la vie locale.</p>
+      </div>
+      <div class="t-text">
+        <div class="meta">Pourquoi ce couple</div>
+        <p style="margin:0 0 16px;font-size:17px">Shrikhand a le poids et la pente d'un pinceau plat, sans imiter l'écriture : il porte les titres pendant que le vrai lettrage reste réservé au nom. Alegreya Sans vient du dessin calligraphique, il garde un peu de main jusque dans le texte courant.</p>
+        <ul style="font-size:17px">
+          <li><b>Potlatch Orchestra</b> · fanfare de rue</li>
+          <li><b>L'Épicerie Musicale</b></li>
+          <li><b>Canti d'Acqua</b></li>
+          <li><b>Lutherie Récup'</b> · <i>instruments faits de ce qu'on jette</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Palette et contraste</h3>
+    <div class="palette">
+      <div class="sw"><div class="chip" style="background:#D42A1C;color:#fff">Aa</div><div class="info"><b>Vermillon</b>#D42A1C · fond et lettrage</div></div>
+      <div class="sw"><div class="chip" style="background:#FF8A1F;color:#1A0F0C">Aa</div><div class="info"><b>Orange pinceau</b>#FF8A1F · la barre</div></div>
+      <div class="sw"><div class="chip" style="background:#7E1D12;color:#fff">Aa</div><div class="info"><b>Brique</b>#7E1D12 · texte sur blanc</div></div>
+      <div class="sw"><div class="chip" style="background:#1A0F0C;color:#fff">Aa</div><div class="info"><b>Suie</b>#1A0F0C · encre</div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF;color:#D42A1C;border-bottom:1px solid var(--line)">Aa</div><div class="info"><b>Blanc</b>#FFFFFF</div></div>
+    </div>
+    <div class="tablewrap"><table class="contrast" data-pairs="#FFFFFF/#D42A1C,#1A0F0C/#FF8A1F,#D42A1C/#FFFFFF,#7E1D12/#FFFFFF,#1A0F0C/#D42A1C,#FF8A1F/#FFFFFF"></table></div>
+    <p class="note">L'orange pinceau ne sert jamais au texte sur blanc : il reste pour la barre et les aplats, avec du texte suie dessus.</p>
+
+    <h3>Mises en situation</h3>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url"><img src="logos/le-trait/mark-color.svg" alt="">transversale.be</span></div>
+      <div class="t-site">
+        <header><img src="logos/le-trait/lockup-color.svg" alt="Transversale"><nav><span>Projets</span><span>Agenda</span><span>Stages</span><span>À propos</span></nav></header>
+        <div class="t-hero">
+          <div class="txt">
+            <span class="kick">Mai 2027 · Neder-over-Heembeek</span>
+            <h1>Le mini-festival revient en mai</h1>
+            <p>Fanfare, contes, chant, lutherie : les neuf projets du collectif le même week-end, dehors.</p>
+            <a class="btn" href="#trait">Voir le programme</a>
+          </div>
+          <div class="ph photo" style="background-image:url(photos/potlatch32.jpg)" role="img" aria-label="Le Potlatch Orchestra"></div>
+          <div class="sweep"><img src="logos/le-trait/barre-orange.svg" alt=""></div>
+        </div>
+        <div class="t-strip"><b>À venir</b><span>Mini-festival · mai 2027</span><span>Stages · inscriptions bientôt</span><span>Potlatch Orchestra · dates en cours</span></div>
+      </div>
+    </div>
+    <p class="mock-cap">Header et hero de la page d'accueil, 1240 px. La barre orange est le trait du t, posé en travers de la photo.</p>
+
+    <div class="mock-grid" style="margin-top:32px">
+      <div>
+        <div class="poster" style="background:var(--t-verm)">
+          <div class="photo" style="position:absolute;inset:0 0 50% 0;background-image:url(photos/potlatch-tournai.jpg)"></div>
+          <img src="logos/le-trait/barre-orange.svg" alt="" style="position:absolute;width:150%;left:-20%;top:43%;transform:rotate(-6deg)">
+          <div style="position:absolute;left:7%;right:7%;bottom:6%;color:#fff">
+            <div class="t-title" style="font-size:38px;line-height:.95">Mini-<br>festival</div>
+            <div class="t-text" style="font-weight:800;font-size:20px;margin:6px 0 10px;color:var(--t-suie)">mai 2027 · Neder-over-Heembeek</div>
+            <div class="t-text" style="font-size:11.5px;line-height:1.35">Potlatch Orchestra · L'Épicerie Musicale · Canti d'Acqua · Caliban et la Macrale · Un Dimanche au Soleil · Ateliers Voix et Rythmes · Lutherie Récup' · Balade Contes et Musique · IMANA</div>
+            <img src="logos/le-trait/lockup-white.svg" alt="Transversale" style="height:30px;width:auto;margin-top:12px">
+          </div>
+        </div>
+        <p class="mock-cap">Affiche A3. La barre coupe la photo et l'aplat rouge.</p>
+      </div>
+      <div>
+        <div class="post" style="background:#fff">
+          <div class="photo" style="position:absolute;inset:0;background-image:url(photos/soiree-spectacles-13.jpg);background-position:60% 30%"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--t-verm)"></div>
+          <img src="logos/le-trait/barre-orange.svg" alt="" style="position:absolute;width:130%;left:-10%;top:50%;transform:rotate(-5deg)">
+          <div style="position:absolute;left:7%;bottom:8%;right:7%;color:#fff">
+            <div class="t-title" style="font-size:34px;line-height:1">En mai, dehors.</div>
+            <div class="t-text" style="font-size:16px;margin-top:6px">Mini-festival Transversale · programme bientôt</div>
+          </div>
+          <img src="logos/le-trait/mark-white.svg" alt="" style="position:absolute;right:5%;top:5%;width:44px">
+        </div>
+        <p class="mock-cap">Post réseaux sociaux, format carré 1080 px.</p>
+      </div>
+      <div>
+        <div class="mail t-text">
+          <div class="body">Bonjour,<br>je vous envoie le dossier du mini-festival en pièce jointe.<br>Bonne journée,</div>
+          <div style="display:flex;gap:14px;align-items:flex-start;border-top:1px solid #eee;padding-top:14px">
+            <img src="logos/le-trait/mark-color.svg" alt="" style="width:44px;height:44px">
+            <div style="font-size:14px;line-height:1.4">
+              <b style="font-size:16px">Prénom Nom</b><br>
+              <span style="color:#7E1D12">Coordination · Transversale asbl</span><br>
+              Kruipweg 7, 1120 Neder-over-Heembeek<br>
+              <a href="#trait" style="color:#D42A1C;font-weight:700">transversale.be</a> · info@transversale.be
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">Signature de mail : le mark couleur suffit, le nom est écrit à côté.</p>
+        <div class="avatars" style="margin-top:28px">
+          <div class="avatar big" style="background:var(--t-verm)"><img src="logos/le-trait/mark-white.svg" alt="Avatar" style="width:74%"></div>
+          <div class="avatar small" style="background:var(--t-verm)"><img src="logos/le-trait/mark-white.svg" alt="" style="width:74%"></div>
+          <div class="avatar big" style="background:#fff;border:1px solid var(--line)"><img src="logos/le-trait/mark-color.svg" alt="" style="width:74%"></div>
+        </div>
+        <p class="mock-cap">Avatar rond, 160 et 40 px.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PISTE 2 -->
+<section class="piste" id="gaffer">
+  <div class="wrap">
+    <div class="piste-head">
+      <div><div class="num">Piste 2</div><h2 class="g-title" style="color:var(--g-rouge)">Le Gaffer</h2></div>
+      <div>
+        <p>Sur une scène, on marque au gaffer l'endroit où chacun se place. Trois bandes déchirées à la main se croisent au même point : créer, transmettre, accompagner. Le nom est construit avec les mêmes bandes, lettre par lettre.</p>
+        <p class="note">La piste la plus dynamique, du côté de metx.be. Elle s'éloigne du lettrage peint mais garde la main : chaque bande est posée à l'œil, rien n'est d'équerre.</p>
+      </div>
+    </div>
+
+    <h3>Mark</h3>
+    <div class="marks">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-gaffer/mark-bw.svg" alt="Mark Le Gaffer en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/le-gaffer/mark-bw.svg">mark-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-gaffer/mark-color.svg" alt="Mark Le Gaffer en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/le-gaffer/mark-color.svg">mark-color.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:var(--g-noir)"><img src="logos/le-gaffer/mark-color.svg" alt="Mark Le Gaffer en couleur sur noir"></div><div class="cap"><span>Couleur sur noir plateau</span><a href="logos/le-gaffer/mark-white.svg">+ mark-white.svg</a></div></div>
+    </div>
+    <h3>Lockup</h3>
+    <div class="marks lock">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-gaffer/lockup-bw.svg" alt="Lockup Le Gaffer en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/le-gaffer/lockup-bw.svg">lockup-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/le-gaffer/lockup-color.svg" alt="Lockup Le Gaffer en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/le-gaffer/lockup-color.svg">lockup-color.svg</a></div></div>
+    </div>
+
+    <h3>Du favicon à l'affiche</h3>
+    <div class="scale">
+      <div><div class="tab"><img src="logos/le-gaffer/mark-color.svg" alt="">Transversale</div><div class="tab dark" style="margin-top:6px"><img src="logos/le-gaffer/mark-color.svg" alt="">Transversale</div></div>
+      <figure class="px16"><img src="logos/le-gaffer/mark-bw.svg" alt=""><figcaption>16</figcaption></figure>
+      <figure class="px20"><img src="logos/le-gaffer/mark-color.svg" alt=""><figcaption>20</figcaption></figure>
+      <figure class="px24"><img src="logos/le-gaffer/mark-color.svg" alt=""><figcaption>24</figcaption></figure>
+      <figure class="px32"><img src="logos/le-gaffer/mark-color.svg" alt=""><figcaption>32</figcaption></figure>
+      <figure class="px48"><img src="logos/le-gaffer/mark-bw.svg" alt=""><figcaption>48</figcaption></figure>
+      <figure class="px96"><img src="logos/le-gaffer/mark-color.svg" alt=""><figcaption>96</figcaption></figure>
+      <figure class="px192"><img src="logos/le-gaffer/mark-color.svg" alt=""><figcaption>192</figcaption></figure>
+    </div>
+    <div class="affiche-scale" style="background:var(--g-noir)"><img src="logos/le-gaffer/mark-color.svg" alt="" style="left:260px;top:-260px"></div>
+    <p class="mock-cap">Taille affiche : à cette échelle on voit les déchirures et le recouvrement des bandes.</p>
+
+    <h3>Typographie</h3>
+    <div class="typo" style="background:var(--g-noir);color:#fff;border-color:var(--g-noir)">
+      <div>
+        <div class="meta" style="color:#aaa">Titres : Big Shoulders Display 900 (Google Fonts, OFL)</div>
+        <p class="big g-title">Créer, <span class="tape">transmettre</span>, accompagner</p>
+        <div class="meta" style="color:#aaa">Texte : Archivo (Google Fonts, OFL)</div>
+        <p class="g-text" style="font-size:18px;line-height:1.5;margin:0;color:#e6e6e6">Parce que la culture est un formidable vecteur de rencontre, Transversale imagine des projets ouverts à toutes et tous, au croisement de la création artistique, de la participation citoyenne et de la vie locale.</p>
+      </div>
+      <div class="g-text">
+        <div class="meta" style="color:#aaa">Pourquoi ce couple</div>
+        <p style="margin:0 0 16px;font-size:16px;color:#e6e6e6">Big Shoulders est étroit et droit comme les lettres en bandes : on peut écrire un titre long sur un flyer sans réduire le corps. Archivo est un grotesque solide qui tient en petit, en blanc sur noir, sur une feuille de salle comme sur un téléphone.</p>
+        <ul style="font-size:16px;line-height:1.7">
+          <li class="g-title" style="font-size:26px;line-height:1.05">Caliban et la Macrale</li>
+          <li class="g-title" style="font-size:26px;line-height:1.05">Un Dimanche au Soleil</li>
+          <li class="g-title" style="font-size:26px;line-height:1.05">Balade Contes et Musique</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Palette et contraste</h3>
+    <div class="palette">
+      <div class="sw"><div class="chip" style="background:#141414;color:#fff">Aa</div><div class="info"><b>Noir plateau</b>#141414 · fond</div></div>
+      <div class="sw"><div class="chip" style="background:#E8361F;color:#141414">Aa</div><div class="info"><b>Rouge gaffer</b>#E8361F</div></div>
+      <div class="sw"><div class="chip" style="background:#FF8A00;color:#141414">Aa</div><div class="info"><b>Orange fluo</b>#FF8A00 · repère, bouton</div></div>
+      <div class="sw"><div class="chip" style="background:#B0182F;color:#fff">Aa</div><div class="info"><b>Bordeaux</b>#B0182F · bande, jamais texte sur noir</div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF;color:#141414;border-bottom:1px solid var(--line)">Aa</div><div class="info"><b>Blanc</b>#FFFFFF</div></div>
+    </div>
+    <div class="tablewrap"><table class="contrast" data-pairs="#FFFFFF/#141414,#FF8A00/#141414,#E8361F/#141414,#B0182F/#141414,#141414/#FF8A00,#FFFFFF/#B0182F"></table></div>
+
+    <h3>Mises en situation</h3>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url"><img src="logos/le-gaffer/mark-color.svg" alt="">transversale.be</span></div>
+      <div class="g-site">
+        <header><img src="logos/le-gaffer/lockup-white.svg" alt="Transversale"><nav><span>Projets</span><span>Agenda</span><span>Stages</span><span>À propos</span></nav></header>
+        <div class="g-hero">
+          <div>
+            <h1>Mini-festival<br><span class="tape">mai 2027</span></h1>
+            <p>Neuf projets sur un même plateau, à Neder-over-Heembeek. Fanfare, contes, chant, lutherie avec ce qu'on jette.</p>
+            <a class="btn" href="#gaffer">Programme</a>
+          </div>
+          <div class="g-photo"><div class="ph photo" style="background-image:url(photos/epicerie-musicale-2.jpg)" role="img" aria-label="L'Épicerie Musicale en concert"></div><span class="t1"></span><span class="t2"></span></div>
+        </div>
+        <div class="g-list"><span>Potlatch Orchestra</span><span>L'Épicerie Musicale</span><span>Canti d'Acqua</span><span>Caliban et la Macrale</span><span>Un Dimanche au Soleil</span><span>Voix et Rythmes</span><span>Lutherie Récup'</span><span>Contes et Musique</span><span>IMANA</span></div>
+      </div>
+    </div>
+    <p class="mock-cap">Header et hero. La date est écrite sur une bande, comme un repère collé au sol.</p>
+
+    <div class="mock-grid" style="margin-top:32px">
+      <div>
+        <div class="poster" style="background:var(--g-noir);color:#fff">
+          <img src="logos/le-gaffer/mark-color.svg" alt="" style="position:absolute;width:100%;max-width:none;right:-40%;top:-22%">
+          <div style="position:absolute;left:7%;right:7%;top:38%">
+            <div class="g-title" style="font-size:66px;line-height:.85">Mini-<br>festival</div>
+            <div class="g-title" style="font-size:40px;line-height:1;margin-top:8px"><span class="tape">mai 2027</span></div>
+            <div class="g-text" style="font-size:12px;line-height:1.45;margin-top:16px;color:#ddd;text-transform:uppercase;letter-spacing:.02em;font-weight:600">Potlatch Orchestra / L'Épicerie Musicale / Canti d'Acqua / Caliban et la Macrale / Un Dimanche au Soleil / Ateliers Voix et Rythmes / Lutherie Récup' / Balade Contes et Musique / IMANA</div>
+          </div>
+          <img src="logos/le-gaffer/lockup-white.svg" alt="Transversale" style="position:absolute;left:7%;bottom:5%;height:28px;width:auto">
+        </div>
+        <p class="mock-cap">Affiche A3 sur fond noir : elle se lit de loin sur un mur clair.</p>
+      </div>
+      <div>
+        <div class="post" style="background:var(--g-orange)">
+          <div class="photo" style="position:absolute;left:8%;top:7%;width:50%;aspect-ratio:1/1;background-image:url(photos/potlatch32.jpg);transform:rotate(-3deg)"></div>
+          <span style="position:absolute;left:2%;top:5%;width:110px;height:28px;background:url(logos/le-gaffer/bande-blanche.svg) center/100% 100% no-repeat;transform:rotate(-20deg)"></span>
+          <div style="position:absolute;left:8%;bottom:7%;right:8%;color:var(--g-noir)">
+            <div class="g-title" style="font-size:46px;line-height:.85">Potlatch<br>Orchestra</div>
+            <div class="g-text" style="font-weight:800;font-size:14px;margin-top:8px;text-transform:uppercase">Au mini-festival · mai 2027</div>
+          </div>
+          <img src="logos/le-gaffer/mark-bw.svg" alt="" style="position:absolute;right:6%;top:7%;width:58px">
+        </div>
+        <p class="mock-cap">Post réseaux sociaux : un projet à la fois, la bande tient la photo.</p>
+      </div>
+      <div>
+        <div class="mail g-text">
+          <div class="body">Bonjour,<br>vous trouverez la fiche technique du Potlatch Orchestra en pièce jointe.<br>Bien à vous,</div>
+          <div style="display:flex;gap:14px;align-items:center;border-top:1px solid #eee;padding-top:14px">
+            <img src="logos/le-gaffer/mark-color.svg" alt="" style="width:46px;height:46px">
+            <div style="font-size:13px;line-height:1.45">
+              <b class="g-title" style="font-size:20px;letter-spacing:.01em">Prénom Nom</b><br>
+              Coordination · Transversale asbl<br>
+              Kruipweg 7, 1120 Neder-over-Heembeek<br>
+              <a href="#gaffer" style="color:#141414;font-weight:800">transversale.be</a> · info@transversale.be
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">Signature de mail.</p>
+        <div class="avatars" style="margin-top:28px">
+          <div class="avatar big" style="background:var(--g-noir)"><img src="logos/le-gaffer/mark-color.svg" alt="Avatar" style="width:80%"></div>
+          <div class="avatar small" style="background:var(--g-noir)"><img src="logos/le-gaffer/mark-color.svg" alt="" style="width:80%"></div>
+          <div class="avatar big" style="background:var(--g-orange)"><img src="logos/le-gaffer/mark-bw.svg" alt="" style="width:80%"></div>
+        </div>
+        <p class="mock-cap">Avatar rond, 160 et 40 px.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PISTE 3 -->
+<section class="piste" id="place">
+  <div class="wrap">
+    <div class="piste-head">
+      <div><div class="num">Piste 3</div><h2 class="p-title" style="color:var(--p-grenat)">La Place libre</h2></div>
+      <div>
+        <p>Sur les photos des balades contées, le public est assis en cercle dans l'herbe autour de la conteuse. Le mark garde ce cercle : neuf places, huit pastilles découpées aux ciseaux, une place vide pour qui arrive. « Ouverts à toutes et tous », sans l'écrire.</p>
+        <p class="note">Le fond vert vient de la pelouse où se passent les balades. Le rouge et l'orange restent dans le mark, les titres et les boutons. C'est la piste qui s'éloigne le plus du logo actuel.</p>
+      </div>
+    </div>
+
+    <h3>Mark</h3>
+    <div class="marks">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/la-place-libre/mark-bw.svg" alt="Mark La Place libre en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/la-place-libre/mark-bw.svg">mark-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/la-place-libre/mark-color.svg" alt="Mark La Place libre en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/la-place-libre/mark-color.svg">mark-color.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:var(--p-vert)"><img src="logos/la-place-libre/mark-color.svg" alt="Mark La Place libre en couleur sur vert"></div><div class="cap"><span>Couleur sur vert pelouse</span><a href="logos/la-place-libre/mark-white.svg">+ mark-white.svg</a></div></div>
+    </div>
+    <h3>Lockup</h3>
+    <div class="marks lock">
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/la-place-libre/lockup-bw.svg" alt="Lockup La Place libre en noir"></div><div class="cap"><span>Noir et blanc</span><a href="logos/la-place-libre/lockup-bw.svg">lockup-bw.svg</a></div></div>
+      <div class="tile"><div class="art" style="background:#fff"><img src="logos/la-place-libre/lockup-color.svg" alt="Lockup La Place libre en couleur"></div><div class="cap"><span>Couleur</span><a href="logos/la-place-libre/lockup-color.svg">lockup-color.svg</a></div></div>
+    </div>
+
+    <h3>Du favicon à l'affiche</h3>
+    <div class="scale">
+      <div><div class="tab"><img src="logos/la-place-libre/mark-color.svg" alt="">Transversale</div><div class="tab dark" style="margin-top:6px"><img src="logos/la-place-libre/mark-color.svg" alt="">Transversale</div></div>
+      <figure class="px16"><img src="logos/la-place-libre/mark-bw.svg" alt=""><figcaption>16</figcaption></figure>
+      <figure class="px20"><img src="logos/la-place-libre/mark-color.svg" alt=""><figcaption>20</figcaption></figure>
+      <figure class="px24"><img src="logos/la-place-libre/mark-color.svg" alt=""><figcaption>24</figcaption></figure>
+      <figure class="px32"><img src="logos/la-place-libre/mark-color.svg" alt=""><figcaption>32</figcaption></figure>
+      <figure class="px48"><img src="logos/la-place-libre/mark-bw.svg" alt=""><figcaption>48</figcaption></figure>
+      <figure class="px96"><img src="logos/la-place-libre/mark-color.svg" alt=""><figcaption>96</figcaption></figure>
+      <figure class="px192"><img src="logos/la-place-libre/mark-color.svg" alt=""><figcaption>192</figcaption></figure>
+    </div>
+    <div class="affiche-scale" style="background:var(--p-vert)"><img src="logos/la-place-libre/mark-color.svg" alt="" style="left:-120px;top:-300px"></div>
+    <p class="mock-cap">Taille affiche : les coups de ciseaux se voient sur le bord des pastilles.</p>
+
+    <h3>Typographie</h3>
+    <div class="typo">
+      <div>
+        <div class="meta">Titres : Young Serif (Google Fonts, OFL)</div>
+        <p class="big p-title" style="color:var(--p-grenat)">Créer, transmettre, accompagner</p>
+        <div class="meta">Texte : Atkinson Hyperlegible (Google Fonts, OFL)</div>
+        <p class="p-text" style="font-size:18px;line-height:1.55;margin:0">Parce que la culture est un formidable vecteur de rencontre, Transversale imagine des projets ouverts à toutes et tous, au croisement de la création artistique, de la participation citoyenne et de la vie locale.</p>
+      </div>
+      <div class="p-text">
+        <div class="meta">Pourquoi ce couple</div>
+        <p style="margin:0 0 16px;font-size:16px">Young Serif est rond et lourd comme les pastilles, il reste chaleureux sans faire enfantin. Atkinson Hyperlegible a été dessinée pour les personnes malvoyantes : les lettres qui se confondent (I, l, 1) sont distinguées. Pour un collectif ouvert à tout le monde, le texte doit l'être aussi.</p>
+        <ul style="font-size:16px;line-height:1.7">
+          <li><b>IMANA</b></li>
+          <li><b>Ateliers Voix et Rythmes</b> · stages</li>
+          <li><b>Balade Contes et Musique</b> · Neder-over-Heembeek</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Palette et contraste</h3>
+    <div class="palette">
+      <div class="sw"><div class="chip" style="background:#123622;color:#fff">Aa</div><div class="info"><b>Vert pelouse</b>#123622 · fond</div></div>
+      <div class="sw"><div class="chip" style="background:#E8361F;color:#fff">Aa</div><div class="info"><b>Vermillon</b>#E8361F · pastille</div></div>
+      <div class="sw"><div class="chip" style="background:#FF9A1F;color:#123622">Aa</div><div class="info"><b>Orange</b>#FF9A1F · titres sur vert</div></div>
+      <div class="sw"><div class="chip" style="background:#B01E2F;color:#fff">Aa</div><div class="info"><b>Grenat</b>#B01E2F · nom, titres sur blanc</div></div>
+      <div class="sw"><div class="chip" style="background:#FF6F91;color:#123622">Aa</div><div class="info"><b>Rose</b>#FF6F91 · pastille</div></div>
+      <div class="sw"><div class="chip" style="background:#F2C200;color:#123622">Aa</div><div class="info"><b>Jaune</b>#F2C200 · bouton</div></div>
+    </div>
+    <div class="tablewrap"><table class="contrast" data-pairs="#FFFFFF/#123622,#FF9A1F/#123622,#F2C200/#123622,#123622/#F2C200,#B01E2F/#FFFFFF,#E8361F/#123622"></table></div>
+    <p class="note">La dernière ligne compte : le vermillon sur le vert sert aux pastilles, jamais à du texte.</p>
+
+    <h3>Mises en situation</h3>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url"><img src="logos/la-place-libre/mark-color.svg" alt="">transversale.be</span></div>
+      <div class="p-site">
+        <header><img src="logos/la-place-libre/lockup-color.svg" alt="Transversale"><nav><span>Projets</span><span>Agenda</span><span>Stages</span><span>À propos</span></nav></header>
+        <div class="p-hero">
+          <div>
+            <h1>Mini-festival,<br><em>mai 2027</em></h1>
+            <p>Neuf projets dans l'herbe à Neder-over-Heembeek : fanfare, contes, chant, lutherie. On vous garde une place.</p>
+            <a class="btn" href="#place">Voir le programme</a>
+          </div>
+          <div class="ringphoto">
+            <div class="ph photo" style="background-image:url(photos/p1250832.jpg);background-position:45% 30%" role="img" aria-label="Une conteuse dans l'herbe"></div>
+            <img class="ring" src="logos/la-place-libre/mark-color.svg" alt="">
+          </div>
+        </div>
+        <div class="p-agenda"><span><i style="background:#E8361F"></i>Potlatch Orchestra</span><span><i style="background:#FF9A1F"></i>L'Épicerie Musicale</span><span><i style="background:#B01E2F"></i>Canti d'Acqua</span><span><i style="background:#FF6F91"></i>Caliban et la Macrale</span><span><i style="background:#F2C200"></i>Un Dimanche au Soleil</span><span><i style="background:#C8501A"></i>Voix et Rythmes</span><span><i style="background:#E8361F"></i>Lutherie Récup'</span><span><i style="background:#FF6F91"></i>Contes et Musique</span><span><i style="background:#FF9A1F"></i>IMANA</span></div>
+      </div>
+    </div>
+    <p class="mock-cap">Header et hero. La conteuse est au milieu du cercle, la place libre est en bas à gauche, du côté du texte.</p>
+
+    <div class="mock-grid" style="margin-top:32px">
+      <div>
+        <div class="poster" style="background:var(--p-vert);color:#fff">
+          <div style="position:absolute;left:15%;right:15%;top:5%;aspect-ratio:1/1">
+            <div class="photo" style="position:absolute;inset:23%;border-radius:50%;background-image:url(photos/balade-contee32.jpg)"></div>
+            <img src="logos/la-place-libre/mark-color.svg" alt="" style="position:absolute;inset:0;width:100%">
+          </div>
+          <div style="position:absolute;left:8%;right:8%;bottom:6%">
+            <div class="p-title" style="font-size:40px;line-height:1">Mini-festival</div>
+            <div class="p-title" style="font-size:28px;color:var(--p-orange)">mai 2027</div>
+            <div class="p-text" style="font-size:11.5px;line-height:1.4;margin:10px 0 12px">Potlatch Orchestra · L'Épicerie Musicale · Canti d'Acqua · Caliban et la Macrale · Un Dimanche au Soleil · Ateliers Voix et Rythmes · Lutherie Récup' · Balade Contes et Musique · IMANA</div>
+            <img src="logos/la-place-libre/lockup-white.svg" alt="Transversale" style="height:30px;width:auto">
+          </div>
+        </div>
+        <p class="mock-cap">Affiche A3 : le cercle de la balade, vu de près.</p>
+      </div>
+      <div>
+        <div class="post" style="background:#fff">
+          <img src="logos/la-place-libre/mark-color.svg" alt="" style="position:absolute;inset:6%;width:88%">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">
+            <div><div class="p-title" style="font-size:21px;line-height:1.05;color:var(--p-grenat)">Une place<br>pour vous</div>
+            <div class="p-text" style="font-size:11px;margin-top:6px;color:var(--p-vert);font-weight:700">Stages Voix<br>et Rythmes</div></div>
+          </div>
+        </div>
+        <p class="mock-cap">Post réseaux sociaux : le mark devient le cadre du message.</p>
+      </div>
+      <div>
+        <div class="mail p-text">
+          <div class="body">Bonjour,<br>merci pour votre inscription à la balade contée, le rendez-vous est à l'entrée du parc.<br>À bientôt,</div>
+          <div style="display:flex;gap:14px;align-items:center;border-top:1px solid #eee;padding-top:14px">
+            <img src="logos/la-place-libre/mark-color.svg" alt="" style="width:46px;height:46px">
+            <div style="font-size:13px;line-height:1.45">
+              <b class="p-title" style="font-size:17px;font-weight:400;color:#B01E2F">Prénom Nom</b><br>
+              Coordination · Transversale asbl<br>
+              Kruipweg 7, 1120 Neder-over-Heembeek<br>
+              <a href="#place" style="color:#123622;font-weight:700">transversale.be</a> · info@transversale.be
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">Signature de mail.</p>
+        <div class="avatars" style="margin-top:28px">
+          <div class="avatar big" style="background:#fff;border:1px solid var(--line)"><img src="logos/la-place-libre/mark-color.svg" alt="Avatar" style="width:86%"></div>
+          <div class="avatar small" style="background:#fff;border:1px solid var(--line)"><img src="logos/la-place-libre/mark-color.svg" alt="" style="width:86%"></div>
+          <div class="avatar big" style="background:var(--p-vert)"><img src="logos/la-place-libre/mark-white.svg" alt="" style="width:86%"></div>
+        </div>
+        <p class="mock-cap">Avatar rond, 160 et 40 px.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reco">
+  <div class="wrap">
+    <h2>Recommandation : Le Trait</h2>
+    <p>Nola demande de garder le nom, les rouges-orangés et, si possible, le lettrage peint. Le Trait garde les trois et ajoute un outil que le logo actuel n'a pas : la barre du t, qu'on peut poser en travers de n'importe quelle photo, affiche ou page web pour signer sans répéter le logo. Le t seul tient à 16 px.</p>
+    <p>La suite concrète : faire peindre le mot par quelqu'un du collectif, au pinceau plat, une vingtaine d'essais sur papier, puis vectoriser le meilleur. Le Gaffer est la piste à garder si le site doit d'abord paraître dynamique. La Place libre raconte le mieux la mission, mais son fond vert demande au collectif de lâcher une partie de ses couleurs.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Photos : Transversale asbl (transversale.be). Fontes : Google Fonts, licence OFL. Marks et lockups générés par <code>tools/build_logos.py</code>, fichiers SVG dans <code>logos/</code>.</div>
+</footer>
+
+<script>
+// contraste WCAG 2.x calculé ici, pas recopié
+function lum(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)).reduce((s,c,i)=>s+c*[0.2126,0.7152,0.0722][i],0)}
+function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+document.querySelectorAll('table.contrast').forEach(t=>{
+  let h='<tr><th>Texte / fond</th><th>Ratio</th><th>Texte courant (4,5)</th><th>Grand texte (3)</th></tr>';
+  t.dataset.pairs.split(',').forEach(p=>{const [fg,bg]=p.split('/');const r=ratio(fg,bg);
+    h+=`<tr><td><span class="smp" style="color:${fg};background:${bg};${bg==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #ddd':''}">${fg} sur ${bg}</span></td><td><b>${r.toFixed(2)}:1</b></td><td class="${r>=4.5?'ok':'ko'}">${r>=7?'AAA':r>=4.5?'AA':'non'}</td><td class="${r>=3?'ok':'ko'}">${r>=4.5?'AAA':r>=3?'AA':'non'}</td></tr>`});
+  t.innerHTML=h;
+});
+</script>
+</body>
+</html>

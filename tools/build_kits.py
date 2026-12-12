@@ -94,8 +94,7 @@ def orn(b, where):
                 'post': f'<i class="orn base"></i><img class="orn barre" src="{d}/barre-orange.svg" alt=""><img class="orn mk" src="{d}/mark-white.svg" alt="">'}[where]
     if s == 'gaffer':
         return {'hero': '<span class="orn t1"></span><span class="orn t2"></span>',
-                'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt=""><span class="orn t1"></span>',
-                'post': '<span class="orn t1"></span>'}[where]
+                'poster': '', 'post': ''}[where]
     if s == 'place-libre':
         return f'<img class="orn ring" src="{d}/mark-color.svg" alt="">'
     return {'hero': '', 'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt="">',
@@ -140,7 +139,7 @@ def mock_card(b):
              'gaffer': '<div class="m-ph"><div class="m-img" style="background-image:url(%s)" role="img" aria-label="Le Potlatch Orchestra"></div></div>' % PHOTO_HERO, 'place-libre': '', 'strates': ''}[s]
     mk = {'trait': 'mark-white', 'gaffer': 'mark-white', 'place-libre': 'mark-white', 'strates': 'mark-white'}[s]
     vextra = {'trait': '<img class="orn barre" src="%s/barre-vermillon.svg" alt="">' % d,
-              'gaffer': '<span class="orn t1"></span>', 'place-libre': '', 'strates': ''}[s]
+              'gaffer': '', 'place-libre': '', 'strates': ''}[s]
     return f'''<div class="m-cards">
   <div class="frame m-card m-recto"><img class="m-lock" src="{d}/{r_lock}.svg" alt="Transversale">{extra}</div>
   <div class="frame m-card m-verso">{vextra}<img class="m-mk" src="{d}/{mk}.svg" alt="">

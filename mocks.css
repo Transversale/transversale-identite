@@ -203,3 +203,8 @@ img{display:block;max-width:100%}
 .k-gaffer .m-recto .m-ph{position:absolute;left:38cqw;top:-24cqw;width:84cqw;aspect-ratio:1}
 .k-gaffer .m-recto .m-img{clip-path:url(#ast)}
 .k-gaffer .m-recto .m-lock{left:7cqw;top:auto;bottom:8cqw;width:40cqw;transform:none}
+
+/* Le Gaffer : cadrage des photos dans l'astérisque (visages dans le cœur et les branches) */
+.k-gaffer .m-poster .m-img{background-size:280cqw auto;background-position:-95cqw 9cqw}
+.k-gaffer .m-post .m-img{background-size:120cqw auto;background-position:-15cqw 6cqw}
+.k-gaffer .m-recto .m-img{background-size:118cqw auto;background-position:-22cqw 26cqw}

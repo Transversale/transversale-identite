@@ -95,7 +95,7 @@ def orn(b, where):
     if s == 'gaffer':
         return {'hero': '<span class="orn t1"></span><span class="orn t2"></span>',
                 'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt=""><span class="orn t1"></span>',
-                'post': f'<span class="orn t1"></span><img class="orn mk" src="{d}/mark-white.svg" alt="">'}[where]
+                'post': '<span class="orn t1"></span>'}[where]
     if s == 'place-libre':
         return f'<img class="orn ring" src="{d}/mark-color.svg" alt="">'
     return {'hero': '', 'poster': f'<img class="orn mk" src="{d}/mark-color.svg" alt="">',

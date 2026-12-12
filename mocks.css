@@ -191,6 +191,7 @@ img{display:block;max-width:100%}
 .k-gaffer .m-poster .m-img{clip-path:url(#ast)}
 .k-gaffer .m-poster .orn.mk{display:none}
 .k-gaffer .m-poster .orn.t1{left:4cqw;top:3cqw}
-.k-gaffer .m-hero .m-img{clip-path:url(#ast);aspect-ratio:1;inset:auto;position:relative;width:100%;height:auto;max-height:100%}
-.k-gaffer .m-hero .m-ph{display:grid;place-items:center}
-@container (max-width:640px){.k-gaffer .m-hero .m-img{width:80%}}
+/* Le Gaffer, post : photo découpée dans l'astérisque, sans mark ni contour */
+.k-gaffer .m-post .m-ph{transform:none;left:5cqw;top:3cqw;width:62cqw}
+.k-gaffer .m-post .m-img{clip-path:url(#ast)}
+.k-gaffer .m-post .orn.t1{left:2cqw;top:5cqw}

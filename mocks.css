@@ -193,3 +193,4 @@ img{display:block;max-width:100%}
 .k-gaffer .m-poster .orn.t1{left:4cqw;top:3cqw}
 .k-gaffer .m-hero .m-img{clip-path:url(#ast);aspect-ratio:1;inset:auto;position:relative;width:100%;height:auto;max-height:100%}
 .k-gaffer .m-hero .m-ph{display:grid;place-items:center}
+@container (max-width:640px){.k-gaffer .m-hero .m-img{width:80%}}

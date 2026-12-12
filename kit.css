@@ -127,7 +127,7 @@ h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:800;letter-spaci
 .hero{min-height:100svh}
 .home .hero-text{max-width:none}
 .home .intro h1{font-size:clamp(32px,4.4vw,60px);max-width:16em}
-.home .intro .desc{margin-bottom:24px}
+.home .intro .desc{margin-bottom:0}
 .home .intro.hero{min-height:0;padding-top:clamp(96px,14svh,150px);padding-bottom:clamp(32px,6svh,64px)}
 .home #choix{min-height:0;padding-top:clamp(40px,7svh,72px)}
 

@@ -137,7 +137,7 @@ def mock_card(b):
     s, d = b['slug'], b['dir']
     r_lock = {'trait': 'lockup-white', 'gaffer': 'lockup-white', 'place-libre': 'lockup-color', 'strates': 'lockup-color'}[s]
     extra = {'trait': '<img class="orn barre" src="%s/barre-orange.svg" alt="">' % d,
-             'gaffer': '<span class="orn t1"></span><span class="orn t2"></span>', 'place-libre': '', 'strates': ''}[s]
+             'gaffer': '<div class="m-ph"><div class="m-img" style="background-image:url(%s)" role="img" aria-label="Le Potlatch Orchestra"></div></div>' % PHOTO_HERO, 'place-libre': '', 'strates': ''}[s]
     mk = {'trait': 'mark-white', 'gaffer': 'mark-white', 'place-libre': 'mark-white', 'strates': 'mark-white'}[s]
     vextra = {'trait': '<img class="orn barre" src="%s/barre-vermillon.svg" alt="">' % d,
               'gaffer': '<span class="orn t1"></span>', 'place-libre': '', 'strates': ''}[s]

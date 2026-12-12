@@ -195,3 +195,11 @@ img{display:block;max-width:100%}
 .k-gaffer .m-post .m-ph{transform:none;left:5cqw;top:3cqw;width:62cqw}
 .k-gaffer .m-post .m-img{clip-path:url(#ast)}
 .k-gaffer .m-post .orn.t1{left:2cqw;top:5cqw}
+
+/* Le Gaffer : l'astérisque photo en plein champ, agrandi et coupé par les bords */
+.k-gaffer .m-poster .m-ph{left:-16cqw;top:-16cqw;width:112cqw}
+.k-gaffer .m-post .m-ph{left:6cqw;top:-24cqw;width:96cqw}
+.k-gaffer .m-post .orn.t1{left:2cqw;top:auto;bottom:34cqw}
+.k-gaffer .m-recto .m-ph{position:absolute;left:38cqw;top:-24cqw;width:84cqw;aspect-ratio:1}
+.k-gaffer .m-recto .m-img{clip-path:url(#ast)}
+.k-gaffer .m-recto .m-lock{left:7cqw;top:auto;bottom:8cqw;width:40cqw;transform:none}

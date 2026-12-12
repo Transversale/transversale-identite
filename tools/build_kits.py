@@ -168,6 +168,10 @@ def strate_svg(b):
     if b['slug'] == 'strates':
         clip = (ROOT / 'logos/strates/_clip_soft.txt').read_text().strip()
         out += '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="strate" clipPathUnits="objectBoundingBox"><path d="%s"/></clipPath></svg>' % clip
+    if b['slug'] == 'gaffer':
+        ds = re.findall(r'<path d="([^"]*)"', (ROOT / 'logos/le-gaffer/mark-color.svg').read_text())
+        out += ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="ast" clipPathUnits="objectBoundingBox">%s</clipPath></svg>'
+                % ''.join('<path transform="scale(0.001953125)" d="%s"/>' % d for d in ds))
     return out
 
 MOCK_JS = """<script>(function(){function s(){var h=Math.ceil(document.documentElement.getBoundingClientRect().height);parent.postMessage({mockHeight:h},'*')}addEventListener('load',s);addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})()</script>"""
@@ -222,7 +226,6 @@ def closing(cur):
         links = ''.join(f'<li><a href="{x["file"]}"><span>Kit {x["n"]}</span>{x["name"]}</a></li>' for x in BRANDS)
     return f'''<footer class="closing"><div class="wrap">
   <div class="call"><p class="lead">{'Choisir un kit' if cur == 'home' else 'Voir aussi'}</p><ul>{links}</ul></div>
-  <p class="legal">Je n’ai pas redessiné les logos : je les ai mis en forme, un kit par proposition. Photos : Transversale asbl (transversale.be). Fontes : Google Fonts, licence OFL. Le nom, les dates et le lieu du mini-festival de mai sont des exemples, à confirmer.</p>
 </div></footer>'''
 
 def dot_img(hx):

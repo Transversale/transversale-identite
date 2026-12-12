@@ -183,3 +183,13 @@ img{display:block;max-width:100%}
 .k-strates .m-post h4{font-family:"Young Serif",serif;font-weight:400;font-size:10cqw;line-height:.92}
 .k-strates .m-post .m-body{bottom:5cqw;right:22cqw}
 .k-strates .m-post p{font-weight:700}
+
+/* La Place libre : photos en couleurs naturelles, sans filtre */
+.k-place-libre .m-img{filter:none}
+/* Le Gaffer : la photo est découpée dans l'astérisque du mark (affiche et hero seulement) */
+.k-gaffer .m-poster .m-ph{transform:none;left:2cqw;top:6cqw;width:78cqw}
+.k-gaffer .m-poster .m-img{clip-path:url(#ast)}
+.k-gaffer .m-poster .orn.mk{display:none}
+.k-gaffer .m-poster .orn.t1{left:4cqw;top:3cqw}
+.k-gaffer .m-hero .m-img{clip-path:url(#ast);aspect-ratio:1;inset:auto;position:relative;width:100%;height:auto;max-height:100%}
+.k-gaffer .m-hero .m-ph{display:grid;place-items:center}

@@ -175,7 +175,7 @@ MOCK_JS = """<script>(function(){function s(){var h=Math.ceil(document.documentE
 def mock_page(b, kind):
     body = {'hero': mock_hero, 'poster': mock_poster, 'post': mock_post, 'card': mock_card}[kind](b)
     js = MOCK_JS if kind in ('hero', 'card') else ''
-    return ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return ('<!doctype html>\n<html lang="fr"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title><base href="../"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="mocks.css"></head>\n'
             '<body class="k-%s">%s%s%s</body></html>\n') % (MOCK_TITLES[kind], b['slug'], strate_svg(b), body, js)
 
@@ -195,6 +195,7 @@ def topbar(cur):
 HEAD = '''<!doctype html>
 <html lang="fr" data-type="service" data-radius="sharp">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="service">
@@ -242,7 +243,7 @@ def kit_page(b, i):
     dots = ''.join('<li>%s<code>%s</code></li>' % (dot_img(hx), hx) for _, hx, _r in b['palette'])
     tf, xf = b['title_font'][0], b['text_font'][0]
     desc = '%s : %s. Direction d’identité %d sur 4 pour Transversale asbl.' % (b['name'], b['desc'], b['n'])
-    return HEAD.format(title='%s · direction d’identité Transversale' % b['name'], icon='%s/mark-color.svg' % d, desc=desc) + f'''<body class="k-{b['slug']}">
+    return HEAD.format(title='%s · Transversale' % b['name'], icon='%s/mark-color.svg' % d, desc=desc) + f'''<body class="k-{b['slug']}">
 <script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {topbar(b['slug'])}
 <main id="main">
@@ -252,7 +253,7 @@ def kit_page(b, i):
     <img class="hero__bg" src="{d}/mark-color.svg" alt="">
     <div class="hero-text">
       <p class="num">Direction {b['n']} sur 4</p>
-      <h1>{b['name']}, direction d’identité</h1>
+      <h1>{b['name']}</h1>
       <p class="desc">{b['desc']}</p>
       <p class="sym">{b['symbol']}</p>
       <a class="btn" href="#logo">Voir le logo</a>
@@ -320,7 +321,6 @@ def kit_page(b, i):
 '''
 
 def home():
-    marks = ''.join('<li><a href="%s" aria-label="Direction %d, %s"><img src="%s/mark-color.svg" alt=""></a></li>' % (x['file'], x['n'], x['name'], x['dir']) for x in BRANDS)
     cards = ''.join('<li class="card c-%s"><div class="body"><span class="c-mark"><img src="%s/mark-color.svg" alt=""></span><a class="h" href="%s">%s</a></div></li>' % (x['slug'], x['dir'], x['file'], x['name']) for x in BRANDS)
     return HEAD.format(title='Transversale · 4 brand kits', icon='logos/le-trait/mark-color.svg',
         desc='Quatre propositions d’identité pour Transversale asbl : Le Trait, Le Gaffer, La Place libre, Strates.') + f'''<body class="home">
@@ -333,13 +333,11 @@ def home():
       <h1>Transversale asbl : 4 propositions d’identité</h1>
       <p class="desc">Un kit par proposition, construits de la même façon.</p>
       <a class="btn" href="#choix">Voir les 4 choix</a>
-      <ul class="marks">{marks}</ul>
     </div>
   </div>
 </section>
 <section id="choix" class="alt">
   <div class="wrap">
-    <h2>Les 4 choix</h2>
     <ul class="cards">{cards}</ul>
   </div>
 </section>

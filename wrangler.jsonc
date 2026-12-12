@@ -1,0 +1,11 @@
+// Static files only: no build, no Worker script. Deploy with `npx wrangler deploy`.
+{
+  "name": "transversale-brandkits",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "brand-transversale.aubuscule.com", "custom_domain": true }
+  ]
+}

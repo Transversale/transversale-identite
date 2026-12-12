@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.wrangler
+.taste-skill
+wrangler.jsonc
+tools
+captures
+shots
+node_modules
+_tmp_*
+*.md

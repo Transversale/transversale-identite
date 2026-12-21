@@ -36,8 +36,6 @@ Ce que montre le code :
 - **Textes : Alegreya Sans** (400, 700, 800).
 - Un sélecteur flottant dans `index.html` permet d'essayer trois autres fontes de titre, en gardant Alegreya Sans pour le texte : Bricolage Grotesque (`.t1`, « éditorial »), Barlow Condensed (`.t2`, « affiche ») et DM Serif Display (`.t3`, « contraste »). Ce sont des variantes d'exploration, pas le choix par défaut. Leurs fichiers sont dans `fonts/`.
 
-TODO(verify): à confirmer avec le propriétaire — la fonte de titre par défaut du kit (Shrikhand) ne correspond pas à la fonte réellement utilisée sur le site transversale-site (Bricolage Grotesque)
-
 ## Régénérer
 
 Depuis la racine du dépôt :

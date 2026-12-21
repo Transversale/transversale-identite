@@ -208,3 +208,28 @@ img{display:block;max-width:100%}
 .k-gaffer .m-poster .m-img{background-size:280cqw auto;background-position:-95cqw 9cqw}
 .k-gaffer .m-post .m-img{background-size:120cqw auto;background-position:-15cqw 6cqw}
 .k-gaffer .m-recto .m-img{background-size:118cqw auto;background-position:-20cqw 18cqw;background-repeat:no-repeat}
+
+/* ================== LE TRAIT : lettre A4 et bannière réseaux ================== */
+.m-letter{aspect-ratio:210/297;background:#fff;color:#4A1230;font-family:"Alegreya Sans",sans-serif;display:flex;flex-direction:column;padding:9cqw 10cqw 8cqw}
+.m-letter *{margin:0}
+.m-letter .ml-head{display:flex;justify-content:space-between;align-items:flex-start;gap:4cqw;padding-bottom:5cqw}
+.m-letter .ml-head img{height:9cqw;width:auto}
+.m-letter .ml-meta{text-align:right;font-size:max(9px,2.4cqw);line-height:1.4;color:#4A1230}
+.m-letter .orn.barre{width:124%;left:-12%;top:18cqw;transform:rotate(-2.5deg)}
+.m-letter .ml-body{margin-top:8cqw;flex:1}
+.m-letter .ml-obj{font-family:"Shrikhand",serif;font-weight:400;font-size:5.2cqw;line-height:1.1;margin-bottom:4cqw;color:#4A1230}
+.m-letter .ml-p{font-size:max(10px,2.7cqw);line-height:1.55;color:#111;margin-bottom:2.8cqw}
+.m-letter .ml-foot{padding-top:4cqw;border-top:2px solid #4A1230;display:flex;justify-content:space-between;font-size:max(8px,2.1cqw);color:#4A1230;font-weight:700}
+
+.m-banner{aspect-ratio:16/6;background:#4A1230;color:#fff;font-family:"Alegreya Sans",sans-serif}
+.m-banner *{margin:0}
+.m-banner .m-ph{position:absolute;right:0;top:0;bottom:0;width:58%}
+.m-banner .orn.barre{width:110%;left:-5%;bottom:-4cqw;transform:rotate(-3deg);z-index:3}
+.m-banner .mb-txt{position:relative;z-index:2;width:48%;height:100%;background:#4A1230;padding:5cqw 5cqw;display:flex;flex-direction:column;justify-content:center;gap:2cqw}
+.m-banner .mb-txt img{height:8.5cqw;width:auto;align-self:flex-start}
+.m-banner .mb-txt p{font-size:max(11px,2.1cqw);line-height:1.35;color:#FF9A1F;font-weight:800;letter-spacing:.02em}
+
+/* variantes typo d'exploration (?typo=t1|t2|t3 — on garde Alegreya Sans, on change la fonte de titres) */
+body[data-typo="t1"] .m-txt h4,body[data-typo="t1"] .m-poster h4,body[data-typo="t1"] .m-post h4,body[data-typo="t1"] .m-id b,body[data-typo="t1"] .ml-obj{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em}
+body[data-typo="t2"] .m-txt h4,body[data-typo="t2"] .m-poster h4,body[data-typo="t2"] .m-post h4,body[data-typo="t2"] .m-id b,body[data-typo="t2"] .ml-obj{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:-.01em}
+body[data-typo="t3"] .m-txt h4,body[data-typo="t3"] .m-poster h4,body[data-typo="t3"] .m-post h4,body[data-typo="t3"] .m-id b,body[data-typo="t3"] .ml-obj{font-family:"DM Serif Display",serif;font-weight:400;letter-spacing:-.01em}

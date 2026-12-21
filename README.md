@@ -1,8 +1,10 @@
-# Transversale asbl — 4 brand kits
+# Transversale asbl — Kit de marque (Le Trait)
 
-Ouvrir `index.html` (aucun build). Une page par proposition, même structure : `trait.html`, `gaffer.html`, `place-libre.html`, `strates.html`.
+Ouvrir `index.html` (aucun build). Charte graphique et kit de marque complet pour l'identité retenue (**Le Trait**).
 
-- `logos/<piste>/` : SVG repris tels quels des explorations (antialgo pour Le Trait, Le Gaffer, La Place libre ; « mix », piste 1 pour Strates).
-- `photos/`, `fonts/` (Google Fonts, OFL, hébergées en local), `kit.css`.
-- `tools/build_kits.py` régénère les 5 pages depuis les données des 4 marques ; `tools/fetch_fonts.py` télécharge les fontes.
-- `captures/` : captures d'écran.
+- `logos/le-trait/` : SVG du mark, du lockup et de la barre transversale (couleur, noir & blanc, blanc).
+- `fonts/` : Google Fonts hébergées en local (OFL) — *Shrikhand* et *Alegreya Sans*.
+- `mocks/` : mises en situation (site web, affiche, post réseaux, carte de visite, en-tête A4, bannière).
+- `assets/transversale-brand-kit.zip` : pack complet téléchargeable.
+- `tools/build_kit.py` : régénère `index.html` et `assets/transversale-brand-kit.zip`.
+- `archive/` : projet complet des 4 propositions initiales (`4-propositions/` + `transversale-4-propositions.zip`), exclu du déploiement via `.assetsignore`.

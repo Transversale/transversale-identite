@@ -121,7 +121,8 @@ Un·e imprimeur·se, un·e graphiste ou un·e partenaire doit utiliser le logo 
 | `docs/assets/` | Les visuels de ce README : `banner.svg`, `divider.svg`, `palette.svg`. |
 | `tools/` | Scripts Python de régénération (voir plus bas). |
 | `archive/` | Les 4 propositions initiales, conservées pour mémoire. |
-| `wrangler.jsonc`, `.assetsignore` | Configuration du déploiement. |
+| `.github/workflows/deploy-pages.yml` | Déploiement GitHub Pages. |
+| `wrangler.jsonc`, `.assetsignore` | Ancien déploiement Cloudflare (optionnel). |
 
 </details>
 
@@ -130,13 +131,13 @@ Un·e imprimeur·se, un·e graphiste ou un·e partenaire doit utiliser le logo 
 
 <br>
 
-Le brand kit est servi par Cloudflare Workers (fichiers statiques) sur [brand-transversale.aubuscule.com](https://brand-transversale.aubuscule.com). `wrangler.jsonc` publie la racine du dépôt (`assets.directory: "."`) sous le nom `transversale-brandkits`, avec ce domaine en `custom_domain`.
+Le brand kit est publié sur **GitHub Pages**. Le workflow `.github/workflows/deploy-pages.yml` se lance à chaque push sur `main` (ou à la main via *Actions → Run workflow*). Il n’y a pas de build : il assemble un dossier `_site/` avec uniquement les fichiers publics, puis le déploie.
 
-```sh
-npx wrangler deploy
-```
+Fichiers publiés : `index.html`, `modele-document.html`, `kit.css`, `mocks.css`, `generators.js`, `nav.js`, `robots.txt`, `fonts/`, `logos/`, `mocks/`, `assets/`, `photos/` et un `.nojekyll`. Le reste (`docs/`, `tools/`, `archive/`, `README.md`, fichiers de configuration) n’est pas publié. Si une page référence un nouveau dossier, ajoutez-le à l’étape « Assemble _site » du workflow.
 
-`.assetsignore` exclut du déploiement `archive/`, `tools/`, `.wrangler`, `captures`, `shots`, `node_modules` et tous les fichiers `*.md`. Il n’exclut pas `docs/` : les visuels du README sont donc aussi servis par le site.
+Le domaine personnalisé se règle dans *Settings → Pages* du dépôt (pas de fichier `CNAME` dans le dépôt).
+
+`wrangler.jsonc` et `.assetsignore` sont l’ancien déploiement Cloudflare Workers (`npx wrangler deploy`, sur brand-transversale.aubuscule.com). Ils sont conservés en option mais ne servent plus au déploiement courant.
 
 </details>
 

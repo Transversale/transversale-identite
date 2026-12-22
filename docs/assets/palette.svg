@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 186" width="1200" height="186" role="img" aria-label="Les 5 couleurs officielles : prune #4A1230, vermillon #E8361F, orange #FF9A1F, sarcelle #0B8F96, blanc #FFFFFF"><title>Les 5 couleurs officielles de Transversale</title>
+<rect x="0.75" y="0.75" width="230.5" height="110" rx="10" fill="#4a1230"/>
+<text x="116.0" y="146" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="22" fill="#7d7d7d">Prune</text>
+<text x="116.0" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8d8d8d">#4A1230</text>
+<rect x="242.75" y="0.75" width="230.5" height="110" rx="10" fill="#e8361f"/>
+<text x="358.0" y="146" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="22" fill="#7d7d7d">Vermillon</text>
+<text x="358.0" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8d8d8d">#E8361F</text>
+<rect x="484.75" y="0.75" width="230.5" height="110" rx="10" fill="#ff9a1f"/>
+<text x="600.0" y="146" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="22" fill="#7d7d7d">Orange</text>
+<text x="600.0" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8d8d8d">#FF9A1F</text>
+<rect x="726.75" y="0.75" width="230.5" height="110" rx="10" fill="#0b8f96"/>
+<text x="842.0" y="146" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="22" fill="#7d7d7d">Sarcelle</text>
+<text x="842.0" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8d8d8d">#0B8F96</text>
+<rect x="968.75" y="0.75" width="230.5" height="110" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="1084.0" y="146" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="22" fill="#7d7d7d">Blanc</text>
+<text x="1084.0" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8d8d8d">#FFFFFF</text>
+</svg>

@@ -43,7 +43,10 @@ Cliquez sur un lien ci-dessous : il ouvre le fichier directement dans GitHub (b
 | **installer les polices officielles** | [Shrikhand](https://fonts.google.com/specimen/Shrikhand) pour les titres et [Alegreya Sans](https://fonts.google.com/specimen/Alegreya+Sans) pour le texte : voir [Installer les polices](#installer-les-polices) |
 | **comprendre les règles de l’identité** | Voir [Les règles Le Trait en 2 minutes](#les-règles-le-trait-en-2-minutes), puis les sections [Logo](https://brand-transversale.aubuscule.com/#logo) et [La barre et la photo](https://brand-transversale.aubuscule.com/#barre) du brand kit |
 | **voir l’identité en situation** (site, affiche, post, carte de visite, en-tête A4, bannière) | La section [Mises en situation](https://brand-transversale.aubuscule.com/#situations) du brand kit en ligne |
-| **tout télécharger d’un coup** | [`assets/transversale-brand-kit.zip`](assets/transversale-brand-kit.zip) (ou le bouton « Télécharger le kit » en bas du [brand kit](https://brand-transversale.aubuscule.com/#telechargements)) |
+| **fabriquer une carte de visite** (recto et verso) | Le [générateur de carte de visite](https://brand-transversale.aubuscule.com/#carte-de-visite) : format 85 × 55 mm, 300 DPI, téléchargement en PNG des deux faces |
+| **créer une bannière pour un événement** sur les réseaux sociaux | Le [générateur de bannière événement](https://brand-transversale.aubuscule.com/#generateur-banniere) : 1920 × 1005, 1080 × 1080 (post carré) ou 1080 × 1920 (story). Vous importez votre photo, le filtre duotone prune/vermillon s’applique |
+| **écrire un courrier ou un dossier aux couleurs de Transversale** | Le [modèle de document A4](https://brand-transversale.aubuscule.com/modele-document.html) ([`modele-document.html`](modele-document.html)) : modifiable dans le navigateur, prêt à imprimer ou à enregistrer en PDF. Il existe aussi en [version dossier / note](https://brand-transversale.aubuscule.com/modele-document.html?mode=dossier) |
+| **tout télécharger d’un coup** | [`assets/transversale-brand-kit.zip`](assets/transversale-brand-kit.zip) (il contient aussi le modèle A4 ; ou le bouton « Télécharger le kit » en bas du [brand kit](https://brand-transversale.aubuscule.com/#telechargements)) |
 | **transmettre le kit à un·e imprimeur·se, un·e partenaire, un·e prestataire** | Voir [Transmettre l’identité](#transmettre-lidentité-à-unepartenaire-ou-prestataire) |
 
 ### Les 5 couleurs officielles
@@ -72,7 +75,7 @@ Les deux sont libres de droits (licence OFL). Pour Word, Canva, Illustrator, InD
 ### Les règles Le Trait en 2 minutes
 
 - **La barre transversale** est le signe graphique de Transversale. Elle est tirée du « t » du logo et se pose en **léger biais** (de −3° à −6°) pour séparer des zones, souligner un titre ou traverser une photo.
-- **Lockup ou mark ?** Le **lockup** (le nom complet) sert aux en-têtes, affiches et documents. Le **mark** (le « t » seul) sert aux icônes, pastilles et petits espaces, dès que le lockup descendrait sous **110 px à l’écran** (30 mm à l’impression).
+- **Lockup ou mark ?** Le **lockup** (le nom complet) sert aux en-têtes, affiches et documents. Le **mark** (le « t » seul) sert aux icônes, pastilles et petits espaces, dès que le lockup descendrait sous **110 px à l’écran** (30 mm à l’impression).
 - **Annonces et affiches : le duotone.** On passe la photo en **duotone prune et vermillon**, pour unifier des prises de vue très différentes.
 - **Reportages, galeries, dossiers de presse : la photo naturelle.** Elle garde ses couleurs et est **signée par la barre**.
 - **Fond sombre (prune ou photo foncée)** : on utilise les versions **blanches** du logo et de la barre.
@@ -84,7 +87,7 @@ Les deux sont libres de droits (licence OFL). Pour Word, Canva, Illustrator, InD
 Un·e imprimeur·se, un·e graphiste ou un·e partenaire doit utiliser le logo ? Voici le mode d’emploi.
 
 1. **Envoyez un seul lien :** [brand-transversale.aubuscule.com](https://brand-transversale.aubuscule.com). La personne y trouve les logos, les couleurs, les polices et les exemples, sans compte à créer.
-2. **Joignez le pack complet** si elle préfère un fichier : [`transversale-brand-kit.zip`](https://brand-transversale.aubuscule.com/assets/transversale-brand-kit.zip). Il contient les 9 logos en SVG, les polices et le fichier `PALETTE-ET-REGLES.txt` (couleurs en HEX, RVB et CMJN, règles d’usage).
+2. **Joignez le pack complet** si elle préfère un fichier : [`transversale-brand-kit.zip`](https://brand-transversale.aubuscule.com/assets/transversale-brand-kit.zip). Il contient les 9 logos en SVG, les polices, le modèle de document A4 (`modele-document.html`) et le fichier `PALETTE-ET-REGLES.txt` (couleurs en HEX, RVB et CMJN, règles d’usage).
 3. **Pour l’impression, précisez le format :** les SVG sont des fichiers vectoriels, donc nets à toutes les tailles. Les couleurs CMJN sont dans le tableau de ce README et dans `PALETTE-ET-REGLES.txt`.
 4. **Demandez de nous montrer l’épreuve** avant l’impression ou la mise en ligne.
 
@@ -92,7 +95,7 @@ Un·e imprimeur·se, un·e graphiste ou un·e partenaire doit utiliser le logo 
 
 1. **Ne jamais le déformer ni le recolorer** : pas d’étirement, pas d’autre couleur que celles des fichiers fournis.
 2. **Choisir la bonne version selon le fond** : couleur sur fond clair, blanche sur prune ou sur photo sombre, noir et blanc quand on n’a qu’une encre. Pas de lockup couleur sur une photo chargée.
-3. **Lui laisser de la place** : un espace vide tout autour, et jamais en dessous de 110 px à l’écran (30 mm à l’impression) pour le lockup, ni 24 px (8 mm) pour le mark.
+3. **Lui laisser de la place** : un espace vide tout autour, et jamais en dessous de 110 px à l’écran (30 mm à l’impression) pour le lockup, ni 24 px (8 mm) pour le mark.
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
@@ -108,8 +111,10 @@ Un·e imprimeur·se, un·e graphiste ou un·e partenaire doit utiliser le logo 
 | Chemin | Contenu |
 |---|---|
 | `index.html`, `kit.css`, `mocks.css`, `nav.js` | Le brand kit : des fichiers statiques, sans build. |
+| `generators.js` | Le moteur (Canvas 2D) des deux générateurs de `index.html` : carte de visite recto/verso (1004 × 650 px, soit 85 × 55 mm à 300 DPI) et bannière événement (1920 × 1005, 1080 × 1080, 1080 × 1920, avec filtre duotone prune/vermillon). |
+| `modele-document.html` | Le modèle de document A4 : éditable dans le navigateur, imprimable ou exportable en PDF (modes courrier et dossier / note). |
 | `logos/le-trait/` | 9 SVG : `mark-*` (le « t » seul), `lockup-*` (le « t » + le nom) en `color`, `bw` et `white`, et la barre : `barre-orange.svg`, `barre-vermillon.svg`, `barre-blanche.svg`. |
-| `fonts/` | Les polices en `.woff2`, hébergées en local, et `fonts.css` qui les déclare. Shrikhand et Alegreya Sans sont le choix retenu ; Bricolage Grotesque, Barlow Condensed et DM Serif Display ne servent qu’au sélecteur d’essai de `index.html`. |
+| `fonts/` | Les deux polices définitives, hébergées en local (`.woff2`, licence OFL) : Shrikhand (400) pour les titres, Alegreya Sans (400, 700, 800) pour le texte. `fonts.css` les déclare. Il n’y a plus de polices d’essai. |
 | `mocks/` | Six maquettes affichées dans `index.html` : `trait-hero.html`, `trait-poster.html`, `trait-post.html`, `trait-card.html`, `trait-letter.html`, `trait-banner.html`. |
 | `photos/` | Les photos utilisées par les maquettes et par `index.html`. |
 | `assets/` | `transversale-brand-kit.zip` (pack téléchargeable), `dots/` (pastilles SVG) et `motion/` (`motion.css`, `motion.js`). |
@@ -140,20 +145,20 @@ npx wrangler deploy
 
 <br>
 
-Il n’y a pas de build : ouvrez `index.html` dans un navigateur, ou servez la racine du dépôt.
+Il n’y a pas de build. Servez la racine du dépôt avec un petit serveur local : les téléchargements PNG des générateurs ne fonctionnent pas toujours quand `index.html` est ouvert directement.
 
 ```sh
 python3 -m http.server 8000
 # puis http://localhost:8000
 ```
 
-Pour régénérer `index.html` et le pack `assets/transversale-brand-kit.zip` :
+Pour régénérer le pack `assets/transversale-brand-kit.zip` (9 logos, polices, `modele-document.html`, `PALETTE-ET-REGLES.txt`) :
 
 ```sh
 python3 tools/build_kit.py
 ```
 
-Les pages de `mocks/` et `kit.css` sont éditées à la main. `tools/build_kits.py` et `tools/fetch_fonts.py` sont des restes de la version à 4 pistes : ne les lancez pas tels quels.
+`index.html` s’édite à la main, comme les pages de `mocks/` et `kit.css`. `tools/build_kits.py` et `tools/fetch_fonts.py` sont des restes de la version à 4 pistes : ne les lancez pas tels quels.
 
 </details>
 

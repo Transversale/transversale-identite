@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèle de document A4 · Transversale ASBL</title>
+<meta name="theme-color" content="#4A1230">
+<link rel="icon" href="logos/le-trait/mark-color.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --prune: #4A1230;
+    --vermillon: #E8361F;
+    --orange: #FF9A1F;
+    --sarcelle: #0B8F96;
+    --blanc: #FFFFFF;
+    --ink: #1A1418;
+    --mute: #5B384A;
+    --paper-bg: #EFECEF;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper-bg);
+    color: var(--ink);
+    font: 16px/1.55 "Alegreya Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Barre d'outils (écran uniquement, masquée à l'impression) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--prune);
+    color: var(--blanc);
+    border-bottom: 3px solid var(--orange);
+    padding: 12px clamp(14px, 3vw, 28px);
+  }
+  .toolbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .tb-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .tb-back {
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .tb-back:hover { background: rgba(255, 255, 255, 0.14); }
+  .tb-title {
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-size: 20px;
+    margin: 0;
+    color: var(--orange);
+  }
+  .tb-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .tb-group {
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .tb-tab {
+    background: transparent;
+    border: 0;
+    color: var(--blanc);
+    font: 700 14px "Alegreya Sans", sans-serif;
+    padding: 8px 12px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .tb-tab[aria-pressed="true"] {
+    background: var(--orange);
+    color: var(--prune);
+    font-weight: 800;
+  }
+  .tb-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 4px;
+  }
+  .tb-check input { width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
+  .tb-btn {
+    background: var(--blanc);
+    color: var(--prune);
+    border: 0;
+    font: 800 14px "Alegreya Sans", sans-serif;
+    padding: 0 16px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .tb-btn:hover { background: var(--orange); }
+  .tb-btn.ghost {
+    background: transparent;
+    color: var(--blanc);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .tb-btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+  .hint-bar {
+    max-width: 210mm;
+    margin: 18px auto 0;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--mute);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Feuille A4 */
+  .stage {
+    padding: 14px 12px 48px;
+    display: flex;
+    justify-content: center;
+  }
+  .sheet {
+    position: relative;
+    width: min(210mm, 100%);
+    min-height: 297mm;
+    background: var(--blanc);
+    color: var(--ink);
+    box-shadow: 0 16px 48px rgba(42, 12, 28, 0.16);
+    padding: 18mm 20mm 16mm 20mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .sheet {
+      min-height: auto;
+      padding: 24px 18px 22px;
+    }
+  }
+
+  /* En-tête officiel */
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 10mm;
+    position: relative;
+    z-index: 2;
+  }
+  .doc-logo {
+    height: 17mm;
+    width: auto;
+    max-width: 58%;
+    object-fit: contain;
+    display: block;
+  }
+  .doc-org {
+    text-align: right;
+    font-size: 10pt;
+    line-height: 1.38;
+    color: var(--prune);
+  }
+  .doc-org strong {
+    display: block;
+    font-size: 10.5pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 520px) {
+    .doc-head { flex-direction: column; gap: 10px; padding-bottom: 26px; }
+    .doc-logo { height: 42px; max-width: 100%; }
+    .doc-org { text-align: left; font-size: 13px; }
+  }
+
+  /* Barre transversale en biais (−3°) */
+  .doc-barre {
+    position: relative;
+    z-index: 1;
+    width: calc(100% + 48mm);
+    margin: -4mm -24mm 8mm -24mm;
+    transform: rotate(-3deg);
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (max-width: 720px) {
+    .doc-barre {
+      width: calc(100% + 48px);
+      margin: -6px -24px 20px -24px;
+    }
+  }
+
+  /* Corps éditable */
+  .doc-body {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+  }
+  .editable {
+    outline: 1px dashed transparent;
+    outline-offset: 4px;
+    border-radius: 2px;
+    transition: outline-color 0.15s, background-color 0.15s;
+  }
+  .editable:hover {
+    outline-color: rgba(11, 143, 150, 0.45);
+    background: rgba(11, 143, 150, 0.03);
+  }
+  .editable:focus {
+    outline: 2px solid var(--sarcelle);
+    background: rgba(11, 143, 150, 0.05);
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 7mm;
+    font-size: 10.5pt;
+  }
+  .recipient {
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .recipient strong { color: var(--prune); font-weight: 800; }
+  .date-place {
+    text-align: right;
+    color: var(--mute);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .meta-row { flex-direction: column-reverse; gap: 10px; }
+    .date-place { text-align: left; }
+  }
+
+  .kicker {
+    display: inline-block;
+    background: var(--prune);
+    color: var(--orange);
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 4mm;
+  }
+  .doc-title {
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-size: 22pt;
+    line-height: 1.15;
+    color: var(--prune);
+    margin: 0 0 6mm;
+  }
+  .doc-lead {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: var(--prune);
+    font-weight: 700;
+    margin: 0 0 5mm;
+  }
+  .doc-h2 {
+    font-family: "Shrikhand", serif;
+    font-weight: 400;
+    font-size: 14pt;
+    line-height: 1.2;
+    color: var(--prune);
+    margin: 6mm 0 2.5mm;
+  }
+  .doc-p {
+    font-size: 11pt;
+    line-height: 1.58;
+    margin: 0 0 3.8mm;
+    color: var(--ink);
+  }
+  .doc-list {
+    margin: 0 0 4.5mm;
+    padding-left: 18px;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+  .doc-list li { margin-bottom: 1.8mm; }
+  .doc-list li::marker { color: var(--vermillon); }
+
+  .doc-callout {
+    border-left: 3.5px solid var(--sarcelle);
+    background: #F6F4F6;
+    padding: 3.5mm 4.5mm;
+    margin: 5mm 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .doc-callout strong { color: var(--prune); font-weight: 800; }
+
+  .doc-sig {
+    margin-top: 8mm;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: var(--prune);
+  }
+  .doc-sig strong { display: block; font-weight: 800; }
+
+  /* Mode courrier vs dossier */
+  body[data-mode="dossier"] .only-courrier { display: none; }
+  body[data-mode="courrier"] .only-dossier { display: none; }
+
+  /* Pied de page institutionnel A4 */
+  .doc-foot {
+    margin-top: 10mm;
+    padding-top: 3.5mm;
+    border-top: 2px solid var(--prune);
+    font-size: 8.8pt;
+    line-height: 1.45;
+    color: var(--prune);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    position: relative;
+    z-index: 2;
+  }
+  .doc-foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .doc-foot-row.main { font-weight: 700; }
+  .doc-foot-row.sub { color: var(--mute); }
+  .subsidy-badge {
+    font-weight: 700;
+    color: var(--prune);
+  }
+  .subsidy-badge[hidden] { display: none; }
+
+  /* Impression A4 exacte */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar, .hint-bar { display: none !important; }
+    .stage { padding: 0 !important; display: block !important; }
+    .sheet {
+      width: 210mm !important;
+      min-height: 297mm !important;
+      height: 297mm !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 18mm 20mm 16mm 20mm !important;
+      page-break-after: avoid;
+    }
+    .editable, .editable:hover, .editable:focus {
+      outline: none !important;
+      background: transparent !important;
+    }
+  }
+</style>
+</head>
+<body data-mode="courrier">
+
+<div class="toolbar" role="region" aria-label="Outils du modèle de document A4">
+  <div class="toolbar-inner">
+    <div class="tb-left">
+      <a class="tb-back" href="index.html#modele-document">← Kit de marque</a>
+      <h1 class="tb-title">Modèle A4 · Le Trait</h1>
+    </div>
+    <div class="tb-controls">
+      <div class="tb-group" role="group" aria-label="Type de document">
+        <button class="tb-tab" type="button" data-mode-btn="courrier" aria-pressed="true">Courrier officiel</button>
+        <button class="tb-tab" type="button" data-mode-btn="dossier" aria-pressed="false">Dossier / note</button>
+      </div>
+      <label class="tb-check">
+        <input id="toggle-subsidy" type="checkbox" checked>
+        <span>Mention Ville de Bruxelles</span>
+      </label>
+      <button class="tb-btn ghost" id="btn-reset" type="button">Réinitialiser</button>
+      <button class="tb-btn" id="btn-print" type="button">Imprimer / PDF (A4)</button>
+    </div>
+  </div>
+</div>
+
+<div class="hint-bar">
+  <span>Cliquez directement sur n’importe quel texte de la feuille pour le modifier avant d’imprimer ou d’enregistrer en PDF A4.</span>
+  <span>Fontes&nbsp;: Shrikhand (titres) · Alegreya Sans (corps)</span>
+</div>
+
+<main class="stage">
+  <article class="sheet" id="a4-sheet" aria-label="Feuille A4 Transversale ASBL">
+    <header class="doc-head">
+      <img class="doc-logo" src="logos/le-trait/lockup-color.svg" alt="Transversale">
+      <div class="doc-org">
+        <strong>TRANSVERSALE ASBL</strong>
+        Kruipweg 7<br>
+        1120 Neder-over-Heembeek<br>
+        info@transversale.be · transversale.be
+      </div>
+    </header>
+
+    <img class="doc-barre" src="logos/le-trait/barre-vermillon.svg" alt="">
+
+    <div class="doc-body" id="doc-editable-root">
+      <!-- En-tête spécifique courrier -->
+      <div class="meta-row only-courrier">
+        <div class="recipient editable" contenteditable="true">
+          <strong>À l’attention de</strong><br>
+          Nom du ou de la partenaire<br>
+          Organisation · Adresse<br>
+          1000 Bruxelles
+        </div>
+        <div class="date-place editable" contenteditable="true">Bruxelles, le 15 avril 2027</div>
+      </div>
+
+      <!-- Surtitre spécifique dossier -->
+      <div class="only-dossier">
+        <span class="kicker editable" contenteditable="true">Dossier de présentation · Saison 2027</span>
+      </div>
+
+      <h2 class="doc-title editable" contenteditable="true">Invitation · Mini-festival de printemps</h2>
+
+      <p class="doc-lead only-dossier editable" contenteditable="true">Parce que la culture est un formidable vecteur de rencontre, Transversale imagine et accompagne des projets artistiques participatifs à Neder-over-Heembeek et au-delà.</p>
+
+      <p class="doc-p only-courrier editable" contenteditable="true">Madame, Monsieur,</p>
+
+      <p class="doc-p editable" contenteditable="true">Nous avons le plaisir de vous présenter le programme de notre prochaine rencontre culturelle. Comme chaque année, les collectifs accompagnés par Transversale se réunissent le temps d’un week-end ouvert à toutes et tous&nbsp;: fanfare, contes, chant choral et lutherie créative.</p>
+
+      <h3 class="doc-h2 editable" contenteditable="true">Informations pratiques</h3>
+      <ul class="doc-list editable" contenteditable="true">
+        <li><strong>Dates&nbsp;:</strong> samedi 23 et dimanche 24 mai 2027, de 14h à 22h.</li>
+        <li><strong>Lieu&nbsp;:</strong> Neder-over-Heembeek (Bruxelles) — accès libre et gratuit.</li>
+        <li><strong>Contact presse &amp; coordination&nbsp;:</strong> info@transversale.be.</li>
+      </ul>
+
+      <div class="doc-callout editable" contenteditable="true">
+        <strong>Note d’usage du modèle&nbsp;:</strong> ce document respecte la charte graphique officielle «&nbsp;Le Trait&nbsp;» (lockup couleur sur fond blanc, barre transversale vermillon à −3°, titres en Shrikhand et corps en Alegreya Sans). Utilisez le bouton «&nbsp;Imprimer / PDF (A4)&nbsp;» pour obtenir un export A4 fidèle.
+      </div>
+
+      <p class="doc-p only-courrier editable" contenteditable="true">Dans l’attente de vous accueillir, nous vous adressons nos salutations les plus chaleureuses.</p>
+
+      <div class="doc-sig only-courrier editable" contenteditable="true">
+        <strong>L’équipe de Transversale ASBL</strong>
+        Coordination &amp; accompagnement de projets<br>
+        info@transversale.be
+      </div>
+    </div>
+
+    <footer class="doc-foot">
+      <div class="doc-foot-row main">
+        <span>TRANSVERSALE ASBL · Kruipweg 7, 1120 Neder-over-Heembeek</span>
+        <span>N°&nbsp;BCE&nbsp;: 0823.876.725</span>
+      </div>
+      <div class="doc-foot-row sub">
+        <span>info@transversale.be · transversale.be · Créer, transmettre, accompagner</span>
+        <span class="subsidy-badge" id="subsidy-line">Avec le soutien de la Ville de Bruxelles</span>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  var root = document.getElementById('doc-editable-root');
+  var initialHTML = root.innerHTML;
+  var modeBtns = document.querySelectorAll('[data-mode-btn]');
+  var subsidyToggle = document.getElementById('toggle-subsidy');
+  var subsidyLine = document.getElementById('subsidy-line');
+
+  function setMode(mode) {
+    document.body.setAttribute('data-mode', mode);
+    modeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode-btn') === mode ? 'true' : 'false');
+    });
+  }
+
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setMode(b.getAttribute('data-mode-btn'));
+    });
+  });
+
+  subsidyToggle.addEventListener('change', function () {
+    subsidyLine.hidden = !subsidyToggle.checked;
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    root.innerHTML = initialHTML;
+    setMode('courrier');
+    subsidyToggle.checked = true;
+    subsidyLine.hidden = false;
+  });
+
+  document.getElementById('btn-print').addEventListener('click', async function () {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    window.print();
+  });
+
+  // Permet d'ouvrir directement en mode dossier via ?mode=dossier
+  var m = new URLSearchParams(location.search).get('mode');
+  if (m === 'dossier' || m === 'courrier') setMode(m);
+})();
+</script>
+</body>
+</html>
